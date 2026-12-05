@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>Scoop — Public Check #1 Demo</title>
+<title>Scoop — Only the first print pays</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -177,6 +177,18 @@
   .pstep p{margin:0;color:var(--muted);font-size:14.5px;max-width:840px}
   .pstep .txlabel{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);font-weight:700;margin-top:12px}
   .honesty{border:1px solid var(--line2);background:var(--card);border-radius:12px;padding:15px 17px;color:var(--muted);font-size:14.5px;margin:0;max-width:920px}
+  .tmeta{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted2);margin:4px 0 0}
+  .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 22px}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .qcard label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);font-weight:700;margin-bottom:8px}
+  .qcard p{margin:0;font-size:17px;font-weight:700;line-height:1.35}
+  @media(max-width:700px){.qgrid{grid-template-columns:1fr}}
+  details.more{margin-top:22px}
+  details.more summary{cursor:pointer;font-weight:800;font-size:16px;padding:15px 18px;border:1px solid var(--line2);border-radius:12px;background:var(--card);list-style:none;min-height:44px}
+  details.more summary::-webkit-details-marker{display:none}
+  details.more .mgrid{margin-top:12px}
+  .simwallet{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 20px}
+  .simwallet .walletbox{margin-left:0}
   /* BEFORE / AFTER */
   .ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
   .ba-col{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg2)}
@@ -232,16 +244,12 @@
   <div class="wrap navin">
     <a class="wordmark" href="#top">SCOOP<span>.</span></a>
     <div class="navlinks">
-      <a href="#markets">Markets</a>
-      <a href="#how">How it works</a>
-      <a href="#replay">Replay</a>
-      <a href="#verified">Verified</a>
-      <a href="#faq">FAQ</a>
+      <a href="#pmamm">Proof</a>
+      <a href="#how">Evidence rules</a>
+      <a href="#simulation">Simulation</a>
+      <a href="#code">Code</a>
     </div>
-    <div class="walletbox">
-      <button id="walletBtn" class="wallet-btn" type="button">Wallet options</button>
-      <div id="walletMenu" class="wallet-menu" hidden></div>
-    </div>
+    <span class="badge" style="margin-left:auto"><i></i> SOLANA DEVNET</span>
   </div>
 </nav>
 
@@ -251,136 +259,126 @@
       <div class="wordmark">SCOOP<span>.</span></div>
       <div class="badge"><i></i> SOLANA DEVNET</div>
     </div>
-    <h1>Only the first<br><span class="grad">print pays.</span></h1>
-    <p class="tagline">Scoop — Public Check #1</p>
-    <p class="explainer">An evidence &amp; resolution layer on the pm-AMM prediction market. A capped pool pays <b style="color:var(--text)">only the first qualifying evidence per material fact</b> — commit-reveal sealed, rubric frozen at listing, mirrors score zero, and a signed correction can still flip the outcome.</p>
-    <h2 class="hero-head">See why the evidence changed the result.</h2>
-    <p class="explainer" style="margin-top:10px">Scoop rewards the first evidence that meets a market's published rules for each fact it needs to settle. In Public Check #1, a signed correction changed Trial C from PASS to FAIL. The result without the correction was YES; Scoop resolved NO.</p>
+    <h1 style="font-size:clamp(34px,5.4vw,58px);max-width:900px">Scoop gives market operators a <span class="grad">budget to find evidence</span> they can use to resolve a market.</h1>
+    <p class="tagline">Only the first print pays.</p>
+    <p class="explainer">A capped pool pays <b style="color:var(--text)">only the first qualifying evidence per material fact</b> — commit-reveal sealed, rubric frozen at listing, mirrors score zero, and a signed correction can still flip the outcome. Public Check #2 ran the full loop on a real PREDICT pm-AMM market: created after the Scoop listing was anchored, traded on both sides, resolved from the anchored Scoop outcome, and claimed by the winning side.</p>
     <div class="hero-actions">
-      <div class="hact"><a class="mbtn" href="#replay" style="margin-top:0">Watch the recorded devnet replay</a><small>Outcome, correction and transaction receipts. No wallet required.</small></div>
-      <div class="hact"><button class="mbtn ghost" type="button" id="heroTry">Try simulated evidence</button><small>Use sample evidence. No wallet extension, signatures or funds.</small></div>
+      <div class="hact"><a class="mbtn" href="#pmamm" style="margin-top:0">Verify the PREDICT devnet run</a><small>Seven steps, ten transactions — every signature copyable and checkable on Solana Explorer. No wallet required.</small></div>
+      <div class="hact"><a class="mbtn ghost" href="#simulation" style="margin-top:0">Try a simulated evidence filing</a><small>File sample evidence in the Trial D sandbox. Browser simulation — no wallet, signatures or funds.</small></div>
     </div>
     <div class="hero-meta">
-      <span class="pill">Run date · <b>4 Dec 2026</b></span>
+      <span class="pill">Public Check #2 run · <b>5 Dec 2026</b></span>
       <span class="pill">Network · <b>Solana devnet</b></span>
-      <span class="pill">Verification gate · <b>PASS — 5 Dec 2026</b></span>
+      <span class="pill">Market outcome · <b>NO — resolved by evidence</b></span>
     </div>
   </div>
 </header>
 
 <div class="wrap">
-  <div class="stats" aria-label="Run summary">
-    <div class="stat outcome-card"><label>Outcome</label><strong class="no">NO</strong><small>After correction</small></div>
-    <div class="stat"><label>Comparator — without corrections</label><strong class="yes">YES</strong><small>What it would have been</small></div>
-    <div class="stat"><label>Awards paid</label><strong>2</strong><small>Per fact, not per wallet</small></div>
-    <div class="stat"><label>Total paid</label><strong>10 <span style="font-size:16px">mUSDC</span></strong><small>Real devnet transfers</small></div>
-    <div class="stat"><label>Evidence filings</label><strong>6</strong><small>3 accepted · 3 scored zero</small></div>
-    <div class="stat"><label>Test suite</label><strong>47/47</strong><small>Typecheck clean</small></div>
-  </div>
+  
 
-  <section id="markets">
-    <p class="kicker">Markets</p>
-    <h2>One settled run — and open checks you can test</h2>
-    <p class="sub">Public Check #1 is the real devnet run, replayed in full below. The open markets are interactive demo simulations with long cutoffs, built so you can try the flow yourself: connect a wallet, commit sealed evidence, reveal it, and watch the frozen rubric score it. No real funds are involved anywhere on this page.</p>
-    <div class="mgrid">
-      <article class="mcard">
-        <div class="mrow"><span class="chip c-settled">SETTLED</span><span class="chip c-acc">REAL DEVNET RUN</span></div>
-        <h3>Public Check #1</h3>
-        <p class="q">Will trials A, B and C all hold PASS status at the source cutoff?</p>
-        <div class="mstats">
-          <div class="mstat"><label>Outcome</label><b class="no">NO</b></div>
-          <div class="mstat"><label>Comparator without correction</label><b class="yes">YES</b></div>
-          <div class="mstat"><label>Pool paid out</label><b>10 mock USDC</b></div>
-          <div class="mstat"><label>Evidence filings</label><b>6</b></div>
-        </div>
-        <a class="mbtn ghost" href="#replay">See the full replay ↓</a>
-      </article>
+  <section id="pmamm">
+    <p class="kicker">Proof · Public Check #2 × PREDICT pm-AMM</p>
+    <h2>Resolved by evidence — Public Check #2 × PREDICT pm-AMM</h2>
+    <p class="sub">A real Solana devnet run on 5 Dec 2026: a PREDICT pm-AMM market whose settlement was bound to a Scoop evidence outcome. The market was created after the Scoop listing was anchored and before the outcome was published on-chain, traded on both sides from two wallets, resolved to the anchored Scoop outcome, and claimed by the winning side. Every step below links to Solana Explorer (devnet).</p>
 
-      <article class="mcard demo">
-        <div class="mrow"><span class="chip c-open">OPEN</span><span class="chip c-demo">DEMO MARKET</span></div>
-        <h3>Public Check #2</h3>
-        <p class="q">Will Trial D hold PASS status at the source cutoff?</p>
-        <svg class="spark" id="spark-pc2" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
-        <div class="mstats">
-          <div class="mstat"><label>Pool (demo)</label><b>25,000 mUSDC</b></div>
-          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.62</b></div>
-          <div class="mstat"><label>Sample filings</label><b id="count-pc2">3</b></div>
-          <div class="mstat"><label>Demo cutoff · 31 Jan 2027</label><b class="cd" data-countdown="2027-01-31T12:00:00+07:00">—</b></div>
-        </div>
-        <button class="mbtn" type="button" data-open-market="pc2">Start the guided walkthrough</button>
-      </article>
-
-      <article class="mcard demo">
-        <div class="mrow"><span class="chip c-open">OPEN</span><span class="chip c-demo">DEMO MARKET</span></div>
-        <h3>Harbour Check C</h3>
-        <p class="q">Will Trial G hold PASS status at the source cutoff?</p>
-        <svg class="spark" id="spark-harbour" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
-        <div class="mstats">
-          <div class="mstat"><label>Pool (demo)</label><b>18,500 mUSDC</b></div>
-          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.44</b></div>
-          <div class="mstat"><label>Sample filings</label><b id="count-harbour">2</b></div>
-          <div class="mstat"><label>Demo cutoff · 14 Feb 2027</label><b class="cd" data-countdown="2027-02-14T12:00:00+07:00">—</b></div>
-        </div>
-        <button class="mbtn" type="button" data-open-market="harbour">Open market &amp; test the flow</button>
-      </article>
-
-      <article class="mcard demo">
-        <div class="mrow"><span class="chip c-open">OPEN</span><span class="chip c-demo">DEMO MARKET</span></div>
-        <h3>Harbor Cup Final</h3>
-        <p class="q">Will Harbor Rovers win the 2027 Harbor Cup final with a clean sheet?</p>
-        <svg class="spark" id="spark-harborcup" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
-        <div class="mstats">
-          <div class="mstat"><label>Pool (demo)</label><b>30 mUSDC</b></div>
-          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.37</b></div>
-          <div class="mstat"><label>Sample filings</label><b id="count-harborcup">6</b></div>
-          <div class="mstat"><label>Demo cutoff · 30 May 2027</label><b class="cd" data-countdown="2027-05-30T12:00:00+07:00">—</b></div>
-        </div>
-        <button class="mbtn" type="button" data-open-market="harborcup">Open market &amp; test the flow</button>
-      </article>
-
-      <article class="mcard demo">
-        <div class="mrow"><span class="chip c-open">OPEN</span><span class="chip c-demo">DEMO MARKET</span></div>
-        <h3>Copperline Mainnet Upgrade</h3>
-        <p class="q">Will Copperline L1 activate protocol v3 on mainnet by 30 June 2027 and retain it through a 24-hour window?</p>
-        <svg class="spark" id="spark-copperline" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
-        <div class="mstats">
-          <div class="mstat"><label>Pool (demo)</label><b>45 mUSDC</b></div>
-          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.64</b></div>
-          <div class="mstat"><label>Sample filings</label><b id="count-copperline">9</b></div>
-          <div class="mstat"><label>Demo cutoff · 5 Jul 2027</label><b class="cd" data-countdown="2027-07-05T12:00:00+07:00">—</b></div>
-        </div>
-        <button class="mbtn" type="button" data-open-market="copperline">Open market &amp; test the flow</button>
-      </article>
-
-      <article class="mcard demo">
-        <div class="mrow"><span class="chip c-open">OPEN</span><span class="chip c-demo">DEMO MARKET</span></div>
-        <h3>Lumen-1 Lunar Flyby</h3>
-        <p class="q">Will Lumen-1 pass within 500 km of the Moon's surface by 31 Aug 2027?</p>
-        <svg class="spark" id="spark-lumen" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
-        <div class="mstats">
-          <div class="mstat"><label>Pool (demo)</label><b>40 mUSDC</b></div>
-          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.52</b></div>
-          <div class="mstat"><label>Sample filings</label><b id="count-lumen">4</b></div>
-          <div class="mstat"><label>Demo cutoff · 8 Sep 2027</label><b class="cd" data-countdown="2027-09-08T12:00:00+07:00">—</b></div>
-        </div>
-        <button class="mbtn" type="button" data-open-market="lumen">Open market &amp; test the flow</button>
-      </article>
-
-      <article class="mcard demo">
-        <div class="mrow"><span class="chip c-open">OPEN</span><span class="chip c-demo">DEMO MARKET</span></div>
-        <h3>Kota Arunika Bus Corridor</h3>
-        <p class="q">Will Kota Arunika open its Taman Barat–Pasar Timur electric bus corridor to paying passengers by 30 Sep 2027?</p>
-        <svg class="spark" id="spark-arunika" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
-        <div class="mstats">
-          <div class="mstat"><label>Pool (demo)</label><b>25 mUSDC</b></div>
-          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.58</b></div>
-          <div class="mstat"><label>Sample filings</label><b id="count-arunika">5</b></div>
-          <div class="mstat"><label>Demo cutoff · 7 Oct 2027</label><b class="cd" data-countdown="2027-10-07T12:00:00+07:00">—</b></div>
-        </div>
-        <button class="mbtn" type="button" data-open-market="arunika">Open market &amp; test the flow</button>
-      </article>
+    <div class="qgrid">
+      <div class="qcard"><label>Evidence question — the Scoop check</label><p>Will trials G, H and I all hold PASS status at the source cutoff?</p></div>
+      <div class="qcard"><label>On-chain market question — PREDICT pm-AMM</label><p>Scoop Check #2: final anchored outcome YES?</p></div>
     </div>
-    <p style="color:var(--muted2);font-size:13px;margin-top:14px">Open-market prices and price history are simulated for this demo. Only Public Check #1 settled on-chain (devnet).</p>
+
+    <div class="callout"><span class="chip c-acc">SPONSOR PROGRAM · DEVNET</span><strong>Sponsor program executed end-to-end: create, trade, resolve, claim.</strong></div>
+
+    <div class="receipt">
+      <div class="receipt-head"><span class="badge"><i></i> REAL DEVNET RUN · PREDICT PM-AMM</span><span class="receipt-title">Resolution receipt — seven steps, in order</span></div>
+      <div class="facts" style="margin-bottom:4px"><span class="fact"><b>Market outcome</b> <span class="no" style="font-weight:800">NO</span></span><span class="fact"><b>Total redeemed by NO holders</b> 29.789547 mock USDC</span><span class="fact"><b>Network</b> Solana devnet</span></div>
+
+      <div class="pstep">
+        <div class="pstep-head"><div class="num">1</div><div>
+          <h3>Scoop listing anchored</h3>
+          <p>The Public Check #2 listing is anchored on-chain with its rubric frozen — the evidence question above, over trials G, H and I.</p>
+          <p class="tmeta">5 Dec 2026 · 06:18:29 UTC · Slot 529651129</p>
+        </div></div>
+        <span class="txlabel">Listing anchor tx</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/5dLjoHQB6mPkEaVdA4offJJj6dK1uvANxs6ik7SB5vTLGXT5NXteMpRv8CFbxS6BYgH3x348a2jknJeLQjdTSYxv?cluster=devnet" target="_blank" rel="noopener">5dLjoHQB6mPkEaVdA4offJJj6dK1uvANxs6ik7SB5vTLGXT5NXteMpRv8CFbxS6BYgH3x348a2jknJeLQjdTSYxv</a></span><button class="copy" type="button" data-copy="5dLjoHQB6mPkEaVdA4offJJj6dK1uvANxs6ik7SB5vTLGXT5NXteMpRv8CFbxS6BYgH3x348a2jknJeLQjdTSYxv">Copy</button></div>
+      </div>
+
+      <div class="pstep">
+        <div class="pstep-head"><div class="num">2</div><div>
+          <h3>PREDICT pm-AMM market created</h3>
+          <p>The create transaction carries a memo binding the market to the Scoop listing. The market opened and traded before the Scoop outcome was published on-chain.</p>
+          <p class="tmeta">5 Dec 2026 · 06:18:30 UTC · Slot 529651134</p>
+        </div></div>
+        <span class="txlabel">Market address</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/address/HtNoFR4kgFRKa8PznaLL3bEGQYGg1mn76bGkujvomf8H?cluster=devnet" target="_blank" rel="noopener">HtNoFR4kgFRKa8PznaLL3bEGQYGg1mn76bGkujvomf8H</a></span><button class="copy" type="button" data-copy="HtNoFR4kgFRKa8PznaLL3bEGQYGg1mn76bGkujvomf8H">Copy</button></div>
+        <span class="txlabel">Create tx</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/582xskyGhCMPoi6DGn3FrUVhLDqk5zPv3hXEhezugsQzNoVkrGPh51pHnf9ddpwa8tvo4szBwtiQt9JY7wT8TwhX?cluster=devnet" target="_blank" rel="noopener">582xskyGhCMPoi6DGn3FrUVhLDqk5zPv3hXEhezugsQzNoVkrGPh51pHnf9ddpwa8tvo4szBwtiQt9JY7wT8TwhX</a></span><button class="copy" type="button" data-copy="582xskyGhCMPoi6DGn3FrUVhLDqk5zPv3hXEhezugsQzNoVkrGPh51pHnf9ddpwa8tvo4szBwtiQt9JY7wT8TwhX">Copy</button></div>
+      </div>
+
+      <div class="pstep">
+        <div class="pstep-head"><div class="num">3</div><div>
+          <h3>Evidence manifest sealed</h3>
+          <p>The evidence manifest is sealed on-chain. A signed correction from issuer I replaced its initial report and flipped trial I.</p>
+          <p class="tmeta">5 Dec 2026 · 06:18:32 UTC · Slot 529651141</p>
+        </div></div>
+        <span class="txlabel">Manifest seal tx</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/2msKogTHsRJBK575unfjVfR3D5JZDYvGMvnoxaFqactgofVanSWx3f9iMCmcAYCJMQo8iUG1yNkapi8YxfpraksB?cluster=devnet" target="_blank" rel="noopener">2msKogTHsRJBK575unfjVfR3D5JZDYvGMvnoxaFqactgofVanSWx3f9iMCmcAYCJMQo8iUG1yNkapi8YxfpraksB</a></span><button class="copy" type="button" data-copy="2msKogTHsRJBK575unfjVfR3D5JZDYvGMvnoxaFqactgofVanSWx3f9iMCmcAYCJMQo8iUG1yNkapi8YxfpraksB">Copy</button></div>
+      </div>
+
+      <div class="pstep">
+        <div class="pstep-head"><div class="num">4</div><div>
+          <h3>Trades both sides, two wallets — 25 mock USDC gross</h3>
+          <p>Real trades against the pm-AMM market in mock USDC, from two wallets. Protocol fee 0.25 and creator fee 0.10 mock USDC were charged by the program.</p>
+        </div></div>
+        <span class="txlabel">Trade · YES 10 mock USDC</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/5hp4iiYHZqpiBiJ6n3CMGfbnx8GKfP92hTozuMXvP9y45ijmSCgCY2Mk5w9J5nEEEbokYW4A3U2FAwwVd6HWrF2R?cluster=devnet" target="_blank" rel="noopener">5hp4iiYHZqpiBiJ6n3CMGfbnx8GKfP92hTozuMXvP9y45ijmSCgCY2Mk5w9J5nEEEbokYW4A3U2FAwwVd6HWrF2R</a></span><button class="copy" type="button" data-copy="5hp4iiYHZqpiBiJ6n3CMGfbnx8GKfP92hTozuMXvP9y45ijmSCgCY2Mk5w9J5nEEEbokYW4A3U2FAwwVd6HWrF2R">Copy</button></div>
+        <p class="tmeta">5 Dec 2026 · 06:18:34 UTC · Slot 529651148</p>
+        <span class="txlabel">Trade · NO 10 mock USDC</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/23A4oWeGd3Pu9fhBXV5uMtTAEjgc8c7kFSgdUWwXVa8CvWfXBGaoKGA8AavK3CJPzq9P8GXzWsP4MBkEWBmvqLPP?cluster=devnet" target="_blank" rel="noopener">23A4oWeGd3Pu9fhBXV5uMtTAEjgc8c7kFSgdUWwXVa8CvWfXBGaoKGA8AavK3CJPzq9P8GXzWsP4MBkEWBmvqLPP</a></span><button class="copy" type="button" data-copy="23A4oWeGd3Pu9fhBXV5uMtTAEjgc8c7kFSgdUWwXVa8CvWfXBGaoKGA8AavK3CJPzq9P8GXzWsP4MBkEWBmvqLPP">Copy</button></div>
+        <p class="tmeta">5 Dec 2026 · 06:18:36 UTC · Slot 529651156</p>
+        <span class="txlabel">Trade · NO 5 mock USDC</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/48dCezDxU52G3PAZVHqdiX5NM79tpRzqQqZWUXgLkuC6WoodJSd6vhUdRW3QGGFmo9nvmQ96zA4wNNg3bgSLt1Bx?cluster=devnet" target="_blank" rel="noopener">48dCezDxU52G3PAZVHqdiX5NM79tpRzqQqZWUXgLkuC6WoodJSd6vhUdRW3QGGFmo9nvmQ96zA4wNNg3bgSLt1Bx</a></span><button class="copy" type="button" data-copy="48dCezDxU52G3PAZVHqdiX5NM79tpRzqQqZWUXgLkuC6WoodJSd6vhUdRW3QGGFmo9nvmQ96zA4wNNg3bgSLt1Bx">Copy</button></div>
+        <p class="tmeta">5 Dec 2026 · 06:18:38 UTC · Slot 529651164</p>
+      </div>
+
+      <div class="pstep flip">
+        <div class="pstep-head"><div class="num">5</div><div>
+          <h3>Scoop outcome anchored: <span class="no">NO</span></h3>
+          <p>The Scoop outcome is anchored on-chain: <b class="no">NO</b>. Without the signed correction it would have been <b class="yes">YES</b> — the correction is what flipped it.</p>
+          <p class="tmeta">5 Dec 2026 · 06:18:40 UTC · Slot 529651172</p>
+        </div></div>
+        <span class="txlabel">Outcome anchor tx</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/33ZsKQgPbxHeUpKfW4UsDUid48nkRTcSoxaJCsYu1Bf7vWrhiNB99u68468nvyiYfiodQcFkiW21Q3inTWvHctqd?cluster=devnet" target="_blank" rel="noopener">33ZsKQgPbxHeUpKfW4UsDUid48nkRTcSoxaJCsYu1Bf7vWrhiNB99u68468nvyiYfiodQcFkiW21Q3inTWvHctqd</a></span><button class="copy" type="button" data-copy="33ZsKQgPbxHeUpKfW4UsDUid48nkRTcSoxaJCsYu1Bf7vWrhiNB99u68468nvyiYfiodQcFkiW21Q3inTWvHctqd">Copy</button></div>
+      </div>
+
+      <p class="honesty" style="margin-top:16px">The market authority submits settlement; pm-AMM does not independently verify the evidence. The claim is narrower and verifiable: authority settlement linked to a signed Scoop outcome.</p>
+
+      <div class="pstep pay">
+        <div class="pstep-head"><div class="num">6</div><div>
+          <h3>Market resolved to <span class="no">NO</span></h3>
+          <p>The resolve transaction carries a memo binding the market address, the Scoop outcome signature and its digest.</p>
+          <p class="tmeta">5 Dec 2026 · 06:28:36 UTC · Slot 529653655</p>
+        </div></div>
+        <span class="txlabel">Resolve tx</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/2E3jsQXfNVsp94b7NPqdzSjFDiuz3y38KMgERE6hCACLmnjDV6RfRQZK977qpWFP6wqDEsP5aRF9ufwzMfmAAMdR?cluster=devnet" target="_blank" rel="noopener">2E3jsQXfNVsp94b7NPqdzSjFDiuz3y38KMgERE6hCACLmnjDV6RfRQZK977qpWFP6wqDEsP5aRF9ufwzMfmAAMdR</a></span><button class="copy" type="button" data-copy="2E3jsQXfNVsp94b7NPqdzSjFDiuz3y38KMgERE6hCACLmnjDV6RfRQZK977qpWFP6wqDEsP5aRF9ufwzMfmAAMdR">Copy</button></div>
+      </div>
+
+      <div class="pstep pay">
+        <div class="pstep-head"><div class="num">7</div><div>
+          <h3>Winning positions claimed</h3>
+          <p>NO holders claimed their winnings. Total redeemed by NO holders: <b style="color:var(--text)">29.789547 mock USDC</b>.</p>
+        </div></div>
+        <span class="txlabel">Claim · 20.173901 mock USDC</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/4Ut7EXmJUHJGrZKscPh5P8CqLS43sLzUJTVeaY2fMjnpF4wrmovsW4hKpiJpM7LMoApL4iRQ7LEmUncDSktYs3Dg?cluster=devnet" target="_blank" rel="noopener">4Ut7EXmJUHJGrZKscPh5P8CqLS43sLzUJTVeaY2fMjnpF4wrmovsW4hKpiJpM7LMoApL4iRQ7LEmUncDSktYs3Dg</a></span><button class="copy" type="button" data-copy="4Ut7EXmJUHJGrZKscPh5P8CqLS43sLzUJTVeaY2fMjnpF4wrmovsW4hKpiJpM7LMoApL4iRQ7LEmUncDSktYs3Dg">Copy</button></div>
+        <p class="tmeta">5 Dec 2026 · 06:28:37 UTC · Slot 529653661</p>
+        <span class="txlabel">Claim · 9.615646 mock USDC</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/24Sq5LuxBgymSYkQyzYnHXyRmmmyMsP8CVkV45izsCYZi4yViLhBbEMpJ6oczD6oYoDtsMAUWsvKrRkzH2FX3TF3?cluster=devnet" target="_blank" rel="noopener">24Sq5LuxBgymSYkQyzYnHXyRmmmyMsP8CVkV45izsCYZi4yViLhBbEMpJ6oczD6oYoDtsMAUWsvKrRkzH2FX3TF3</a></span><button class="copy" type="button" data-copy="24Sq5LuxBgymSYkQyzYnHXyRmmmyMsP8CVkV45izsCYZi4yViLhBbEMpJ6oczD6oYoDtsMAUWsvKrRkzH2FX3TF3">Copy</button></div>
+        <p class="tmeta">5 Dec 2026 · 06:28:39 UTC · Slot 529653669</p>
+      </div>
+
+      <button class="copy" type="button" id="copyAllSigs2" style="margin-top:14px;min-height:38px;padding:8px 14px">Copy all signatures</button>
+      <p style="color:var(--muted);font-size:13px;margin:12px 0 0">Ten transactions across the seven steps — listing anchor, market create, manifest seal, three trades, outcome anchor, resolve, and two claims — all on Solana devnet, all verifiable on Explorer. Receipts checked against finalized Solana devnet RPC.</p>
+    </div>
   </section>
 
   <section id="how">
@@ -409,10 +407,23 @@
     </div>
   </section>
 
+  
+
+  
+
   <section id="replay">
-    <p class="kicker">The replay</p>
-    <h2>Public Check #1, step by step</h2>
-    <p class="sub">A real run executed on Solana devnet on 4 Dec 2026. Every digest and transaction below links to Solana Explorer (devnet) so you can check it yourself.</p>
+    <p class="kicker">Supporting replay</p>
+    <h2>Public Check #1 — the evidence-award replay</h2>
+    <p class="sub">This replay shows why reporters get paid: the first qualifying print per fact earns the award, and a qualifying signed correction earns too — here, it flipped the outcome. A real run executed on Solana devnet on 4 Dec 2026. Every digest and transaction below links to Solana Explorer (devnet) so you can check it yourself.</p>
+
+    <div class="stats" style="margin:0 auto 26px" aria-label="Public Check #1 run summary">
+    <div class="stat outcome-card"><label>Outcome</label><strong class="no">NO</strong><small>After correction</small></div>
+    <div class="stat"><label>Comparator — without corrections</label><strong class="yes">YES</strong><small>What it would have been</small></div>
+    <div class="stat"><label>Awards paid</label><strong>2</strong><small>Per fact, not per wallet</small></div>
+    <div class="stat"><label>Total paid</label><strong>10 <span style="font-size:16px">mUSDC</span></strong><small>Real devnet transfers</small></div>
+    <div class="stat"><label>Evidence filings</label><strong>6</strong><small>3 accepted · 3 scored zero</small></div>
+    <div class="stat"><label>Test suite</label><strong>47/47</strong><small>Typecheck clean</small></div>
+  </div>
 
     <div class="receipt">
       <div class="receipt-head"><span class="badge"><i></i> RECORDED RUN · SOLANA DEVNET</span><span class="receipt-title">Run receipt — all four transactions</span></div>
@@ -527,95 +538,6 @@
     </div>
   </section>
 
-  <section id="pmamm">
-    <p class="kicker">Public Check #2 × PREDICT pm-AMM</p>
-    <h2>Resolved by evidence — Public Check #2 × PREDICT pm-AMM</h2>
-    <p class="sub">A real Solana devnet run in which a PREDICT pm-AMM market was resolved from a Scoop evidence outcome. The market was created after the Scoop listing was anchored and before the outcome was sealed — genuinely open while the outcome was undetermined — then traded on both sides, resolved to the anchored Scoop outcome, and claimed by the winning side. Every step below links to Solana Explorer (devnet).</p>
-
-    <div class="callout"><span class="chip c-acc">SPONSOR PROGRAM · DEVNET</span><strong>Sponsor program executed end-to-end: create, trade, resolve, claim.</strong></div>
-
-    <div class="receipt">
-      <div class="receipt-head"><span class="badge"><i></i> REAL DEVNET RUN · PREDICT PM-AMM</span><span class="receipt-title">Resolution receipt — seven steps, in order</span></div>
-      <div class="facts" style="margin-bottom:4px"><span class="fact"><b>Market outcome</b> <span class="no" style="font-weight:800">NO</span></span><span class="fact"><b>Total paid to NO holders</b> 29.789547 mock USDC</span><span class="fact"><b>Network</b> Solana devnet</span></div>
-
-      <div class="pstep">
-        <div class="pstep-head"><div class="num">1</div><div>
-          <h3>Scoop listing anchored</h3>
-          <p>The Public Check #2 listing is anchored on-chain with its rubric frozen — trials G, H and I.</p>
-        </div></div>
-        <span class="txlabel">Listing anchor tx</span>
-        <div class="mono"><span><a href="https://explorer.solana.com/tx/5dLjoHQB6mPkEaVdA4offJJj6dK1uvANxs6ik7SB5vTLGXT5NXteMpRv8CFbxS6BYgH3x348a2jknJeLQjdTSYxv?cluster=devnet" target="_blank" rel="noopener">5dLjoHQB6mPkEaVdA4offJJj6dK1uvANxs6ik7SB5vTLGXT5NXteMpRv8CFbxS6BYgH3x348a2jknJeLQjdTSYxv</a></span><button class="copy" type="button" data-copy="5dLjoHQB6mPkEaVdA4offJJj6dK1uvANxs6ik7SB5vTLGXT5NXteMpRv8CFbxS6BYgH3x348a2jknJeLQjdTSYxv">Copy</button></div>
-      </div>
-
-      <div class="pstep">
-        <div class="pstep-head"><div class="num">2</div><div>
-          <h3>pm-AMM market created on PREDICT's program</h3>
-          <p>The create transaction carries a memo binding the market to the Scoop listing signature and digest. The market was created <b style="color:var(--text)">after</b> the listing anchor and <b style="color:var(--text)">before</b> the outcome was sealed, so it was genuinely open while the outcome was undetermined.</p>
-        </div></div>
-        <span class="txlabel">Market address</span>
-        <div class="mono"><span><a href="https://explorer.solana.com/address/HtNoFR4kgFRKa8PznaLL3bEGQYGg1mn76bGkujvomf8H?cluster=devnet" target="_blank" rel="noopener">HtNoFR4kgFRKa8PznaLL3bEGQYGg1mn76bGkujvomf8H</a></span><button class="copy" type="button" data-copy="HtNoFR4kgFRKa8PznaLL3bEGQYGg1mn76bGkujvomf8H">Copy</button></div>
-        <span class="txlabel">Create tx</span>
-        <div class="mono"><span><a href="https://explorer.solana.com/tx/582xskyGhCMPoi6DGn3FrUVhLDqk5zPv3hXEhezugsQzNoVkrGPh51pHnf9ddpwa8tvo4szBwtiQt9JY7wT8TwhX?cluster=devnet" target="_blank" rel="noopener">582xskyGhCMPoi6DGn3FrUVhLDqk5zPv3hXEhezugsQzNoVkrGPh51pHnf9ddpwa8tvo4szBwtiQt9JY7wT8TwhX</a></span><button class="copy" type="button" data-copy="582xskyGhCMPoi6DGn3FrUVhLDqk5zPv3hXEhezugsQzNoVkrGPh51pHnf9ddpwa8tvo4szBwtiQt9JY7wT8TwhX">Copy</button></div>
-      </div>
-
-      <div class="pstep">
-        <div class="pstep-head"><div class="num">3</div><div>
-          <h3>Evidence manifest sealed</h3>
-          <p>The evidence manifest is sealed on-chain. A signed correction from issuer I replaced its initial report.</p>
-        </div></div>
-        <span class="txlabel">Manifest seal tx</span>
-        <div class="mono"><span><a href="https://explorer.solana.com/tx/2msKogTHsRJBK575unfjVfR3D5JZDYvGMvnoxaFqactgofVanSWx3f9iMCmcAYCJMQo8iUG1yNkapi8YxfpraksB?cluster=devnet" target="_blank" rel="noopener">2msKogTHsRJBK575unfjVfR3D5JZDYvGMvnoxaFqactgofVanSWx3f9iMCmcAYCJMQo8iUG1yNkapi8YxfpraksB</a></span><button class="copy" type="button" data-copy="2msKogTHsRJBK575unfjVfR3D5JZDYvGMvnoxaFqactgofVanSWx3f9iMCmcAYCJMQo8iUG1yNkapi8YxfpraksB">Copy</button></div>
-      </div>
-
-      <div class="pstep">
-        <div class="pstep-head"><div class="num">4</div><div>
-          <h3>Trades on both sides, from two wallets</h3>
-          <p>Real trades against the pm-AMM market in mock USDC — YES and NO both bought while the outcome was still undetermined.</p>
-        </div></div>
-        <span class="txlabel">Trade · YES 10 mock USDC</span>
-        <div class="mono"><span><a href="https://explorer.solana.com/tx/5hp4iiYHZqpiBiJ6n3CMGfbnx8GKfP92hTozuMXvP9y45ijmSCgCY2Mk5w9J5nEEEbokYW4A3U2FAwwVd6HWrF2R?cluster=devnet" target="_blank" rel="noopener">5hp4iiYHZqpiBiJ6n3CMGfbnx8GKfP92hTozuMXvP9y45ijmSCgCY2Mk5w9J5nEEEbokYW4A3U2FAwwVd6HWrF2R</a></span><button class="copy" type="button" data-copy="5hp4iiYHZqpiBiJ6n3CMGfbnx8GKfP92hTozuMXvP9y45ijmSCgCY2Mk5w9J5nEEEbokYW4A3U2FAwwVd6HWrF2R">Copy</button></div>
-        <span class="txlabel">Trade · NO 10 mock USDC</span>
-        <div class="mono"><span><a href="https://explorer.solana.com/tx/23A4oWeGd3Pu9fhBXV5uMtTAEjgc8c7kFSgdUWwXVa8CvWfXBGaoKGA8AavK3CJPzq9P8GXzWsP4MBkEWBmvqLPP?cluster=devnet" target="_blank" rel="noopener">23A4oWeGd3Pu9fhBXV5uMtTAEjgc8c7kFSgdUWwXVa8CvWfXBGaoKGA8AavK3CJPzq9P8GXzWsP4MBkEWBmvqLPP</a></span><button class="copy" type="button" data-copy="23A4oWeGd3Pu9fhBXV5uMtTAEjgc8c7kFSgdUWwXVa8CvWfXBGaoKGA8AavK3CJPzq9P8GXzWsP4MBkEWBmvqLPP">Copy</button></div>
-        <span class="txlabel">Trade · NO 5 mock USDC</span>
-        <div class="mono"><span><a href="https://explorer.solana.com/tx/48dCezDxU52G3PAZVHqdiX5NM79tpRzqQqZWUXgLkuC6WoodJSd6vhUdRW3QGGFmo9nvmQ96zA4wNNg3bgSLt1Bx?cluster=devnet" target="_blank" rel="noopener">48dCezDxU52G3PAZVHqdiX5NM79tpRzqQqZWUXgLkuC6WoodJSd6vhUdRW3QGGFmo9nvmQ96zA4wNNg3bgSLt1Bx</a></span><button class="copy" type="button" data-copy="48dCezDxU52G3PAZVHqdiX5NM79tpRzqQqZWUXgLkuC6WoodJSd6vhUdRW3QGGFmo9nvmQ96zA4wNNg3bgSLt1Bx">Copy</button></div>
-      </div>
-
-      <div class="pstep flip">
-        <div class="pstep-head"><div class="num">5</div><div>
-          <h3>Scoop outcome anchored: <span class="no">NO</span></h3>
-          <p>The Scoop outcome is anchored on-chain: <b class="no">NO</b>. Without the signed correction it would have been <b class="yes">YES</b> — the correction is what flipped it.</p>
-        </div></div>
-        <span class="txlabel">Outcome anchor tx</span>
-        <div class="mono"><span><a href="https://explorer.solana.com/tx/33ZsKQgPbxHeUpKfW4UsDUid48nkRTcSoxaJCsYu1Bf7vWrhiNB99u68468nvyiYfiodQcFkiW21Q3inTWvHctqd?cluster=devnet" target="_blank" rel="noopener">33ZsKQgPbxHeUpKfW4UsDUid48nkRTcSoxaJCsYu1Bf7vWrhiNB99u68468nvyiYfiodQcFkiW21Q3inTWvHctqd</a></span><button class="copy" type="button" data-copy="33ZsKQgPbxHeUpKfW4UsDUid48nkRTcSoxaJCsYu1Bf7vWrhiNB99u68468nvyiYfiodQcFkiW21Q3inTWvHctqd">Copy</button></div>
-      </div>
-
-      <div class="pstep pay">
-        <div class="pstep-head"><div class="num">6</div><div>
-          <h3>Market resolved to <span class="no">NO</span></h3>
-          <p>The resolve transaction carries a memo binding the market address, the Scoop outcome signature and its digest.</p>
-        </div></div>
-        <span class="txlabel">Resolve tx</span>
-        <div class="mono"><span><a href="https://explorer.solana.com/tx/2E3jsQXfNVsp94b7NPqdzSjFDiuz3y38KMgERE6hCACLmnjDV6RfRQZK977qpWFP6wqDEsP5aRF9ufwzMfmAAMdR?cluster=devnet" target="_blank" rel="noopener">2E3jsQXfNVsp94b7NPqdzSjFDiuz3y38KMgERE6hCACLmnjDV6RfRQZK977qpWFP6wqDEsP5aRF9ufwzMfmAAMdR</a></span><button class="copy" type="button" data-copy="2E3jsQXfNVsp94b7NPqdzSjFDiuz3y38KMgERE6hCACLmnjDV6RfRQZK977qpWFP6wqDEsP5aRF9ufwzMfmAAMdR">Copy</button></div>
-      </div>
-
-      <div class="pstep pay">
-        <div class="pstep-head"><div class="num">7</div><div>
-          <h3>Winning positions claimed</h3>
-          <p>NO holders claimed their winnings. Total paid to NO holders: <b style="color:var(--text)">29.789547 mock USDC</b>.</p>
-        </div></div>
-        <span class="txlabel">Claim · 20.173901 mock USDC</span>
-        <div class="mono"><span><a href="https://explorer.solana.com/tx/4Ut7EXmJUHJGrZKscPh5P8CqLS43sLzUJTVeaY2fMjnpF4wrmovsW4hKpiJpM7LMoApL4iRQ7LEmUncDSktYs3Dg?cluster=devnet" target="_blank" rel="noopener">4Ut7EXmJUHJGrZKscPh5P8CqLS43sLzUJTVeaY2fMjnpF4wrmovsW4hKpiJpM7LMoApL4iRQ7LEmUncDSktYs3Dg</a></span><button class="copy" type="button" data-copy="4Ut7EXmJUHJGrZKscPh5P8CqLS43sLzUJTVeaY2fMjnpF4wrmovsW4hKpiJpM7LMoApL4iRQ7LEmUncDSktYs3Dg">Copy</button></div>
-        <span class="txlabel">Claim · 9.615646 mock USDC</span>
-        <div class="mono"><span><a href="https://explorer.solana.com/tx/24Sq5LuxBgymSYkQyzYnHXyRmmmyMsP8CVkV45izsCYZi4yViLhBbEMpJ6oczD6oYoDtsMAUWsvKrRkzH2FX3TF3?cluster=devnet" target="_blank" rel="noopener">24Sq5LuxBgymSYkQyzYnHXyRmmmyMsP8CVkV45izsCYZi4yViLhBbEMpJ6oczD6oYoDtsMAUWsvKrRkzH2FX3TF3</a></span><button class="copy" type="button" data-copy="24Sq5LuxBgymSYkQyzYnHXyRmmmyMsP8CVkV45izsCYZi4yViLhBbEMpJ6oczD6oYoDtsMAUWsvKrRkzH2FX3TF3">Copy</button></div>
-      </div>
-
-      <button class="copy" type="button" id="copyAllSigs2" style="margin-top:14px;min-height:38px;padding:8px 14px">Copy all signatures</button>
-      <p style="color:var(--muted);font-size:13px;margin:12px 0 0">Ten transactions across the seven steps — listing anchor, market create, manifest seal, three trades, outcome anchor, resolve, and two claims — all on Solana devnet, all verifiable on Explorer.</p>
-    </div>
-
-    <p class="honesty">The market authority submits settlement; pm-AMM does not independently verify the evidence. The claim is narrower and verifiable: authority settlement linked to a signed Scoop outcome.</p>
-  </section>
-
   <section id="verified">
     <p class="kicker">Verified, not just claimed</p>
     <h2>Independently checked before this page existed</h2>
@@ -627,15 +549,130 @@
     </div>
   </section>
 
+  <section id="simulation">
+    <p class="kicker">Simulation</p>
+    <h2>Try filing evidence — the Trial D sandbox</h2>
+    <p class="sub">A browser simulation of the Scoop filing flow: commit sealed evidence, reveal it, and watch the frozen rubric score it — including why a mirror of an accepted print earns zero. Nothing in this section touches a chain; hashes are computed in your browser and verdicts are simulated.</p>
+    <div class="simwallet">
+      <div class="walletbox">
+        <button id="walletBtn" class="wallet-btn" type="button">Wallet options</button>
+        <div id="walletMenu" class="wallet-menu" hidden></div>
+      </div>
+      <p style="color:var(--muted);font-size:13.5px;margin:0">Optional — only the simulations use a wallet, and the demo wallet is a throwaway address generated locally. No extension, signatures or funds.</p>
+    </div>
+    <div style="max-width:560px">
+      <article class="mcard demo">
+        <div class="mrow"><span class="chip c-open">OPEN</span><span class="chip c-demo">DEMO MARKET</span></div>
+        <h3>Trial D evidence sandbox</h3>
+        <p class="q">Will Trial D hold PASS status at the source cutoff?</p>
+        <svg class="spark" id="spark-pc2" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="mstats">
+          <div class="mstat"><label>Pool (demo)</label><b>25,000 mUSDC</b></div>
+          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.62</b></div>
+          <div class="mstat"><label>Sample filings</label><b id="count-pc2">3</b></div>
+          <div class="mstat"><label>Demo cutoff · 31 Jan 2027</label><b class="cd" data-countdown="2027-01-31T12:00:00+07:00">—</b></div>
+        </div>
+        <button class="mbtn" type="button" data-open-market="pc2">Start the guided walkthrough</button>
+      </article>
+    </div>
+    <details class="more">
+      <summary>More demo markets — browser simulations</summary>
+      <div class="mgrid">
+      <article class="mcard demo">
+        <div class="mrow"><span class="chip c-open">OPEN</span><span class="chip c-demo">DEMO MARKET</span></div>
+        <h3>Harbour Check C</h3>
+        <p class="q">Will Trial G hold PASS status at the source cutoff?</p>
+        <svg class="spark" id="spark-harbour" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="mstats">
+          <div class="mstat"><label>Pool (demo)</label><b>18,500 mUSDC</b></div>
+          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.44</b></div>
+          <div class="mstat"><label>Sample filings</label><b id="count-harbour">2</b></div>
+          <div class="mstat"><label>Demo cutoff · 14 Feb 2027</label><b class="cd" data-countdown="2027-02-14T12:00:00+07:00">—</b></div>
+        </div>
+        <button class="mbtn" type="button" data-open-market="harbour">Open market &amp; test the flow</button>
+      </article>
+
+      <article class="mcard demo">
+        <div class="mrow"><span class="chip c-open">OPEN</span><span class="chip c-demo">DEMO MARKET</span></div>
+        <h3>Harbor Cup Final</h3>
+        <p class="q">Will Harbor Rovers win the 2027 Harbor Cup final with a clean sheet?</p>
+        <svg class="spark" id="spark-harborcup" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="mstats">
+          <div class="mstat"><label>Pool (demo)</label><b>30 mUSDC</b></div>
+          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.37</b></div>
+          <div class="mstat"><label>Sample filings</label><b id="count-harborcup">6</b></div>
+          <div class="mstat"><label>Demo cutoff · 30 May 2027</label><b class="cd" data-countdown="2027-05-30T12:00:00+07:00">—</b></div>
+        </div>
+        <button class="mbtn" type="button" data-open-market="harborcup">Open market &amp; test the flow</button>
+      </article>
+
+      <article class="mcard demo">
+        <div class="mrow"><span class="chip c-open">OPEN</span><span class="chip c-demo">DEMO MARKET</span></div>
+        <h3>Copperline Mainnet Upgrade</h3>
+        <p class="q">Will Copperline L1 activate protocol v3 on mainnet by 30 June 2027 and retain it through a 24-hour window?</p>
+        <svg class="spark" id="spark-copperline" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="mstats">
+          <div class="mstat"><label>Pool (demo)</label><b>45 mUSDC</b></div>
+          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.64</b></div>
+          <div class="mstat"><label>Sample filings</label><b id="count-copperline">9</b></div>
+          <div class="mstat"><label>Demo cutoff · 5 Jul 2027</label><b class="cd" data-countdown="2027-07-05T12:00:00+07:00">—</b></div>
+        </div>
+        <button class="mbtn" type="button" data-open-market="copperline">Open market &amp; test the flow</button>
+      </article>
+
+      <article class="mcard demo">
+        <div class="mrow"><span class="chip c-open">OPEN</span><span class="chip c-demo">DEMO MARKET</span></div>
+        <h3>Lumen-1 Lunar Flyby</h3>
+        <p class="q">Will Lumen-1 pass within 500 km of the Moon's surface by 31 Aug 2027?</p>
+        <svg class="spark" id="spark-lumen" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="mstats">
+          <div class="mstat"><label>Pool (demo)</label><b>40 mUSDC</b></div>
+          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.52</b></div>
+          <div class="mstat"><label>Sample filings</label><b id="count-lumen">4</b></div>
+          <div class="mstat"><label>Demo cutoff · 8 Sep 2027</label><b class="cd" data-countdown="2027-09-08T12:00:00+07:00">—</b></div>
+        </div>
+        <button class="mbtn" type="button" data-open-market="lumen">Open market &amp; test the flow</button>
+      </article>
+
+      <article class="mcard demo">
+        <div class="mrow"><span class="chip c-open">OPEN</span><span class="chip c-demo">DEMO MARKET</span></div>
+        <h3>Kota Arunika Bus Corridor</h3>
+        <p class="q">Will Kota Arunika open its Taman Barat–Pasar Timur electric bus corridor to paying passengers by 30 Sep 2027?</p>
+        <svg class="spark" id="spark-arunika" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="mstats">
+          <div class="mstat"><label>Pool (demo)</label><b>25 mUSDC</b></div>
+          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.58</b></div>
+          <div class="mstat"><label>Sample filings</label><b id="count-arunika">5</b></div>
+          <div class="mstat"><label>Demo cutoff · 7 Oct 2027</label><b class="cd" data-countdown="2027-10-07T12:00:00+07:00">—</b></div>
+        </div>
+        <button class="mbtn" type="button" data-open-market="arunika">Open market &amp; test the flow</button>
+      </article>
+      </div>
+    </details>
+    <p style="color:var(--muted2);font-size:13px;margin-top:14px">Every market in this section is a browser simulation with fictional prices, filings and balances. The two real devnet runs on this page are Public Check #1 (evidence awards) and Public Check #2 (the PREDICT pm-AMM market lifecycle) — documented above.</p>
+  </section>
+
+  <section id="code">
+    <p class="kicker">Implementation &amp; limits</p>
+    <h2>What runs, who decides, what the program enforces</h2>
+    <p class="sub">The short version, stated plainly so the proof above is not oversold.</p>
+    <div class="steps">
+      <article class="step"><div class="num">1</div><h3>Runnable public code</h3><p>The Scoop flow — listing with a frozen rubric, commit–reveal evidence, rubric scoring, outcome anchoring — is public, runnable code. Both devnet runs on this page were executed with it; the test suite stands at 47/47 with a clean typecheck.</p></article>
+      <article class="step"><div class="num">2</div><h3>Operator authority model</h3><p>Settlement is operator-mediated: the market authority submits the settlement transaction. The authority cannot rewrite the anchored listing, the sealed manifest or the outcome — those are already on-chain — but it is the authority who submits settlement.</p></article>
+      <article class="step"><div class="num">3</div><h3>What pm-AMM enforces — and doesn't</h3><p>The pm-AMM program enforces market expiry and settlement by the market authority. It does not verify evidence — no program inspects the filings. The verifiable link is the signed Scoop outcome anchor plus the binding memo carried in the resolve transaction.</p></article>
+      <article class="step"><div class="num">4</div><h3>Traction is unverified</h3><p>No external operator has run Scoop yet, so external-user traction is unverified. The pilot proposal in the evidence-rules section is a proposal, not adoption.</p></article>
+    </div>
+  </section>
+
   <section id="faq">
     <p class="kicker">FAQ</p>
     <h2>Frequently asked questions</h2>
     <p class="sub">Straight answers on what is real, what is simulated, and how the mechanism works.</p>
-    <article class="faq-item"><h3>Is this real money?</h3><p>Public Check #1 replayed a real Solana devnet run with two confirmed 5 mUSDC award transfers. Devnet tokens aren't mainnet cash. The open demo markets, their prices, and the balances shown in the try-it flow are fictional. The labelled demo wallet is not a funded wallet.</p></article>
+    <article class="faq-item"><h3>Is this real money?</h3><p>Public Check #1 and Public Check #2 both ran for real on Solana devnet — two confirmed 5 mUSDC award transfers in Public Check #1, and a full PREDICT pm-AMM market lifecycle in Public Check #2, where NO holders claimed 29.789547 mock USDC. Devnet tokens aren't mainnet cash. The simulation markets, their prices, and the balances shown in the try-it flow are fictional. The labelled demo wallet is not a funded wallet.</p></article>
     <article class="faq-item"><h3>What does "first print pays" mean?</h3><p>The reward goes to the first qualifying submission for a material fact under the rules fixed when the market was listed. The first link posted doesn't automatically win: the evidence must match the fact and its frozen rubric. Speed matters only after qualification.</p></article>
     <article class="faq-item"><h3>What stops copying?</h3><p>Commit–reveal hides the evidence during the commit step. The contributor commits a hash and later reveals the evidence so it can be checked against that commitment. A copied submission that appears after the first qualifying reveal is a mirror and earns zero for that fact.</p></article>
     <article class="faq-item"><h3>What is a correction?</h3><p>A signed submission with qualifying evidence that replaces a previously accepted fact. The replacement can earn a reward and can change the outcome if the corrected fact changes the resolution.</p></article>
-    <article class="faq-item"><h3>What runs on-chain, and what's simulated here?</h3><p>Public Check #1 replays the devnet run: its publication anchor, sealed-manifest anchor, and award transfers were on Solana devnet. In the try-it flow, the SHA-256 hash is computed in the browser, the wallet is a labelled demo wallet, and the verdicts are simulated.</p></article>
+    <article class="faq-item"><h3>What runs on-chain, and what's simulated here?</h3><p>Two real devnet runs exist. Public Check #1 (evidence awards): its publication anchor, sealed-manifest anchor and award transfers were executed on Solana devnet. Public Check #2 (PREDICT pm-AMM market lifecycle): listing anchor, market create, manifest seal, trades, outcome anchor, resolve and claims were executed on Solana devnet against PREDICT's pm-AMM program. Everything else on this page is a browser simulation — in the Trial D sandbox and the demo markets, the SHA-256 hash is computed in your browser, the wallet is a labelled demo wallet, and the verdicts are simulated.</p></article>
   </section>
 </div>
 
@@ -654,8 +691,8 @@
     <p>Settlement in this build is operator-mediated (measured in Experiment A); timing is not enforced by the program.</p>
     <p>Operator wallet:</p>
     <div class="mono"><span>C77cDb93Rr1EgccGkxQpEJXVSXUCrXuMpi4MsVZcbSn</span><button class="copy" data-copy="C77cDb93Rr1EgccGkxQpEJXVSXUCrXuMpi4MsVZcbSn">Copy</button></div>
-    <p>The open demo markets on this page (Public Check #2, Harbour Check C, the Harbor Cup final, the Copperline upgrade, the Lumen-1 flyby and the Kota Arunika bus corridor), their prices and price history, and the commit → reveal flow are interactive demo simulations that run entirely in your browser — no real funds and no on-chain transactions. Only Public Check #1 is a real devnet run with real transactions. The demo wallet generates a throwaway address locally; this page never asks for a seed phrase.</p>
-    <p style="margin-top:18px;color:var(--muted2)">Scoop — only the first print pays. · Public Check #1 · Solana devnet · 4 Dec 2026</p>
+    <p>The simulation section on this page (the Trial D evidence sandbox, Harbour Check C, the Harbor Cup final, the Copperline upgrade, the Lumen-1 flyby and the Kota Arunika bus corridor), their prices and price history, and the commit → reveal flow are interactive browser simulations — no real funds and no on-chain transactions. Two runs on this page are real Solana devnet runs: Public Check #1 (evidence awards) and Public Check #2 (the PREDICT pm-AMM market lifecycle). The demo wallet generates a throwaway address locally; this page never asks for a seed phrase.</p>
+    <p style="margin-top:18px;color:var(--muted2)">Scoop — only the first print pays. · Public Check #1 · 4 Dec 2026 · Public Check #2 × PREDICT pm-AMM · 5 Dec 2026 · Solana devnet</p>
   </div>
 </footer>
 
@@ -775,7 +812,7 @@ document.addEventListener('click', function(e){
 
 /* ---------- markets + test flow ---------- */
 var MARKETS={
-  pc2:{ name:'Public Check #2', question:'Will Trial D hold PASS status at the source cutoff?', pool:'25,000 mUSDC', yes:'0.62', cutoffISO:'2027-01-31T12:00:00+07:00', cutoffLabel:'31 Jan 2027 · 12:00 WIB', facts:['Trial D status','Trial E status'], factsDetail:[['Trial D status','First qualifying print of Trial D\u2019s registry status at the cutoff.'],['Trial E status','First qualifying print of Trial E\u2019s registry status at the cutoff.']], seed:7, base:.62 },
+  pc2:{ name:'Trial D evidence sandbox', question:'Will Trial D hold PASS status at the source cutoff?', pool:'25,000 mUSDC', yes:'0.62', cutoffISO:'2027-01-31T12:00:00+07:00', cutoffLabel:'31 Jan 2027 · 12:00 WIB', facts:['Trial D status','Trial E status'], factsDetail:[['Trial D status','First qualifying print of Trial D\u2019s registry status at the cutoff.'],['Trial E status','First qualifying print of Trial E\u2019s registry status at the cutoff.']], seed:7, base:.62 },
   harbour:{ name:'Harbour Check C', question:'Will Trial G hold PASS status at the source cutoff?', pool:'18,500 mUSDC', yes:'0.44', cutoffISO:'2027-02-14T12:00:00+07:00', cutoffLabel:'14 Feb 2027 · 12:00 WIB', facts:['Trial G status','Trial H status'], factsDetail:[['Trial G status','First qualifying print of Trial G\u2019s registry status at the cutoff.'],['Trial H status','First qualifying print of Trial H\u2019s registry status at the cutoff.']], seed:13, base:.44 },
   harborcup:{ name:'Harbor Cup Final', question:'Will Harbor Rovers win the 2027 Harbor Cup final with a clean sheet?', pool:'30 mUSDC', yes:'0.37', cutoffISO:'2027-05-30T12:00:00+07:00', cutoffLabel:'30 May 2027 · 12:00 WIB', facts:['Match result — Rovers win','Clean sheet — zero conceded','Final played as scheduled'], factsDetail:[['Match result — Rovers win','First official full-time result from the league match record naming Rovers the winner.'],['Clean sheet — zero conceded','Official match record must show zero goals conceded by Rovers in the final.'],['Final played as scheduled','The final must be played and completed by the cutoff — a postponed or abandoned final scores NO.']], seed:21, base:.37 },
   copperline:{ name:'Copperline Mainnet Upgrade', question:'Will Copperline L1 activate protocol v3 on mainnet by 30 June 2027 and retain it through a 24-hour window?', pool:'45 mUSDC', yes:'0.64', cutoffISO:'2027-07-05T12:00:00+07:00', cutoffLabel:'5 Jul 2027 · 12:00 WIB', facts:['Protocol v3 activated on mainnet','Activation retained for 24 hours','No emergency revert issued'], factsDetail:[['Protocol v3 activated on mainnet','First block or release record showing v3 rules live on mainnet by 30 Jun 2027.'],['Activation retained for 24 hours','Chain records must show v3 still active 24 hours after activation — no rollback in the window.'],['No emergency revert issued','No official emergency-revert notice from the Copperline team during the window.']], seed:29, base:.64, series:[[0,.51],[1/7,.54],[2/7,.52],[3/7,.57],[4/7,.61],[5/7,.59],[6/7,.63],[1,.64]], xLabels:[[0,'T+00h'],[2/7,'T+08h'],[4/7,'T+16h'],[1,'T+28h']] },
@@ -1001,7 +1038,7 @@ function onReveal(){
   currentFixture=null;
   delete pendingCommits[id];
 }
-/* ---------- guided walkthrough — Public Check #2 (single fact: Trial D status) ---------- */
+/* ---------- guided walkthrough — Trial D evidence sandbox (single fact: Trial D status) ---------- */
 var WT={ filings:[], accepted:false, acceptedIdentity:null, identity:'Reporter A', loaded:null };
 var WT_FACT='Trial D status';
 var WT_SOURCE='Fictional pinned registry snapshot: Trial D was PASS at the demo cutoff.';
@@ -1080,8 +1117,8 @@ function renderWalkthrough(){
   currentMarket='pc2';
   var M=MARKETS.pc2;
   document.getElementById('mmBody').innerHTML=
-    '<p class="kicker">Guided walkthrough · Public Check #2</p>'+
-    '<h2 id="mmTitle" style="margin-right:44px">Public Check #2 — guided walkthrough</h2>'+
+    '<p class="kicker">Guided walkthrough · Trial D evidence sandbox</p>'+
+    '<h2 id="mmTitle" style="margin-right:44px">Trial D evidence sandbox</h2>'+
     '<p style="margin:0 0 12px"><span class="simline" style="margin:0">Simulation · no funds or signatures · reveal is immediate in this walkthrough</span></p>'+
     '<p class="sub" style="margin-bottom:14px">Can you prove Trial D\u2019s status at the cutoff? Use the fictional registry snapshot to file evidence. Try a copy of the same source from a second demo identity and see why it earns zero.</p>'+
     '<div class="checklist"><h3>Frozen rules — read before you file</h3><p>Trial D is the only fact in this walkthrough. A qualifying filing must use the pinned trial-registry snapshot, identify Trial D, and report the status shown in that snapshot. YES means Trial D was PASS at the cutoff. A copy of a record that already earned the award scores zero. Demo award cap: 5 mock USDC for this fact.</p></div>'+
@@ -1108,7 +1145,7 @@ function renderWalkthrough(){
     '<div id="mmCommit"></div><div id="mmReveal"></div>'+
     '<h3 style="margin:24px 0 4px">Filings so far</h3><div id="wtFilings"></div>'+
     '<button class="mbtn ghost" type="button" id="wtReset" style="margin-top:18px;max-width:220px">Start over</button>';
-  drawChart(document.getElementById('mmChart'), walkSeries(M.seed, M.base, 26, .09), { xLabels:[[0,'Listed'],[.5,'Filings open'],[1,'Cutoff '+M.cutoffLabel.split(' ·')[0]]], aria:'Simulated YES price history for Public Check 2' });
+  drawChart(document.getElementById('mmChart'), walkSeries(M.seed, M.base, 26, .09), { xLabels:[[0,'Listed'],[.5,'Filings open'],[1,'Cutoff '+M.cutoffLabel.split(' ·')[0]]], aria:'Simulated YES price history for the Trial D evidence sandbox' });
   tickCountdowns();
   var modal=document.getElementById('marketModal');
   modal.hidden=false; document.body.style.overflow='hidden';
