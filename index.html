@@ -165,6 +165,18 @@
   .rlabel{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);font-weight:700}
   .rrow a{font-family:"IBM Plex Mono",monospace;font-size:12px;word-break:break-all;text-decoration:none;font-weight:500}
   .rrow a:hover{text-decoration:underline}
+  /* PC2 PM-AMM RECEIPT */
+  .callout{border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;border-radius:var(--radius);padding:18px 20px;margin:0 0 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .callout strong{font-size:clamp(17px,2.4vw,21px);letter-spacing:-.01em;line-height:1.3}
+  .pstep{padding:18px 0 8px;border-top:1px solid var(--line)}
+  .pstep-head{display:flex;gap:12px;align-items:flex-start}
+  .pstep-head .num{flex:none;margin:0}
+  .pstep.flip .num{background:rgba(251,113,133,.12);color:#fda4af;border-color:rgba(251,113,133,.3)}
+  .pstep.pay .num{background:rgba(52,211,153,.12);color:var(--green);border-color:rgba(52,211,153,.3)}
+  .pstep h3{margin:3px 0 4px;font-size:17px;line-height:1.3}
+  .pstep p{margin:0;color:var(--muted);font-size:14.5px;max-width:840px}
+  .pstep .txlabel{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);font-weight:700;margin-top:12px}
+  .honesty{border:1px solid var(--line2);background:var(--card);border-radius:12px;padding:15px 17px;color:var(--muted);font-size:14.5px;margin:0;max-width:920px}
   /* BEFORE / AFTER */
   .ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
   .ba-col{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg2)}
@@ -513,6 +525,95 @@
       <div class="legend"><span><i class="swatch"></i> YES price (illustrative)</span><span><i class="swatch red"></i> Signed correction — Trial C → FAIL</span></div>
       <p class="resolution">Scoop resolution: <b class="no">NO</b></p>
     </div>
+  </section>
+
+  <section id="pmamm">
+    <p class="kicker">Public Check #2 × PREDICT pm-AMM</p>
+    <h2>Resolved by evidence — Public Check #2 × PREDICT pm-AMM</h2>
+    <p class="sub">A real Solana devnet run in which a PREDICT pm-AMM market was resolved from a Scoop evidence outcome. The market was created after the Scoop listing was anchored and before the outcome was sealed — genuinely open while the outcome was undetermined — then traded on both sides, resolved to the anchored Scoop outcome, and claimed by the winning side. Every step below links to Solana Explorer (devnet).</p>
+
+    <div class="callout"><span class="chip c-acc">SPONSOR PROGRAM · DEVNET</span><strong>Sponsor program executed end-to-end: create, trade, resolve, claim.</strong></div>
+
+    <div class="receipt">
+      <div class="receipt-head"><span class="badge"><i></i> REAL DEVNET RUN · PREDICT PM-AMM</span><span class="receipt-title">Resolution receipt — seven steps, in order</span></div>
+      <div class="facts" style="margin-bottom:4px"><span class="fact"><b>Market outcome</b> <span class="no" style="font-weight:800">NO</span></span><span class="fact"><b>Total paid to NO holders</b> 29.789547 mock USDC</span><span class="fact"><b>Network</b> Solana devnet</span></div>
+
+      <div class="pstep">
+        <div class="pstep-head"><div class="num">1</div><div>
+          <h3>Scoop listing anchored</h3>
+          <p>The Public Check #2 listing is anchored on-chain with its rubric frozen — trials G, H and I.</p>
+        </div></div>
+        <span class="txlabel">Listing anchor tx</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/5dLjoHQB6mPkEaVdA4offJJj6dK1uvANxs6ik7SB5vTLGXT5NXteMpRv8CFbxS6BYgH3x348a2jknJeLQjdTSYxv?cluster=devnet" target="_blank" rel="noopener">5dLjoHQB6mPkEaVdA4offJJj6dK1uvANxs6ik7SB5vTLGXT5NXteMpRv8CFbxS6BYgH3x348a2jknJeLQjdTSYxv</a></span><button class="copy" type="button" data-copy="5dLjoHQB6mPkEaVdA4offJJj6dK1uvANxs6ik7SB5vTLGXT5NXteMpRv8CFbxS6BYgH3x348a2jknJeLQjdTSYxv">Copy</button></div>
+      </div>
+
+      <div class="pstep">
+        <div class="pstep-head"><div class="num">2</div><div>
+          <h3>pm-AMM market created on PREDICT's program</h3>
+          <p>The create transaction carries a memo binding the market to the Scoop listing signature and digest. The market was created <b style="color:var(--text)">after</b> the listing anchor and <b style="color:var(--text)">before</b> the outcome was sealed, so it was genuinely open while the outcome was undetermined.</p>
+        </div></div>
+        <span class="txlabel">Market address</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/address/HtNoFR4kgFRKa8PznaLL3bEGQYGg1mn76bGkujvomf8H?cluster=devnet" target="_blank" rel="noopener">HtNoFR4kgFRKa8PznaLL3bEGQYGg1mn76bGkujvomf8H</a></span><button class="copy" type="button" data-copy="HtNoFR4kgFRKa8PznaLL3bEGQYGg1mn76bGkujvomf8H">Copy</button></div>
+        <span class="txlabel">Create tx</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/582xskyGhCMPoi6DGn3FrUVhLDqk5zPv3hXEhezugsQzNoVkrGPh51pHnf9ddpwa8tvo4szBwtiQt9JY7wT8TwhX?cluster=devnet" target="_blank" rel="noopener">582xskyGhCMPoi6DGn3FrUVhLDqk5zPv3hXEhezugsQzNoVkrGPh51pHnf9ddpwa8tvo4szBwtiQt9JY7wT8TwhX</a></span><button class="copy" type="button" data-copy="582xskyGhCMPoi6DGn3FrUVhLDqk5zPv3hXEhezugsQzNoVkrGPh51pHnf9ddpwa8tvo4szBwtiQt9JY7wT8TwhX">Copy</button></div>
+      </div>
+
+      <div class="pstep">
+        <div class="pstep-head"><div class="num">3</div><div>
+          <h3>Evidence manifest sealed</h3>
+          <p>The evidence manifest is sealed on-chain. A signed correction from issuer I replaced its initial report.</p>
+        </div></div>
+        <span class="txlabel">Manifest seal tx</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/2msKogTHsRJBK575unfjVfR3D5JZDYvGMvnoxaFqactgofVanSWx3f9iMCmcAYCJMQo8iUG1yNkapi8YxfpraksB?cluster=devnet" target="_blank" rel="noopener">2msKogTHsRJBK575unfjVfR3D5JZDYvGMvnoxaFqactgofVanSWx3f9iMCmcAYCJMQo8iUG1yNkapi8YxfpraksB</a></span><button class="copy" type="button" data-copy="2msKogTHsRJBK575unfjVfR3D5JZDYvGMvnoxaFqactgofVanSWx3f9iMCmcAYCJMQo8iUG1yNkapi8YxfpraksB">Copy</button></div>
+      </div>
+
+      <div class="pstep">
+        <div class="pstep-head"><div class="num">4</div><div>
+          <h3>Trades on both sides, from two wallets</h3>
+          <p>Real trades against the pm-AMM market in mock USDC — YES and NO both bought while the outcome was still undetermined.</p>
+        </div></div>
+        <span class="txlabel">Trade · YES 10 mock USDC</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/5hp4iiYHZqpiBiJ6n3CMGfbnx8GKfP92hTozuMXvP9y45ijmSCgCY2Mk5w9J5nEEEbokYW4A3U2FAwwVd6HWrF2R?cluster=devnet" target="_blank" rel="noopener">5hp4iiYHZqpiBiJ6n3CMGfbnx8GKfP92hTozuMXvP9y45ijmSCgCY2Mk5w9J5nEEEbokYW4A3U2FAwwVd6HWrF2R</a></span><button class="copy" type="button" data-copy="5hp4iiYHZqpiBiJ6n3CMGfbnx8GKfP92hTozuMXvP9y45ijmSCgCY2Mk5w9J5nEEEbokYW4A3U2FAwwVd6HWrF2R">Copy</button></div>
+        <span class="txlabel">Trade · NO 10 mock USDC</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/23A4oWeGd3Pu9fhBXV5uMtTAEjgc8c7kFSgdUWwXVa8CvWfXBGaoKGA8AavK3CJPzq9P8GXzWsP4MBkEWBmvqLPP?cluster=devnet" target="_blank" rel="noopener">23A4oWeGd3Pu9fhBXV5uMtTAEjgc8c7kFSgdUWwXVa8CvWfXBGaoKGA8AavK3CJPzq9P8GXzWsP4MBkEWBmvqLPP</a></span><button class="copy" type="button" data-copy="23A4oWeGd3Pu9fhBXV5uMtTAEjgc8c7kFSgdUWwXVa8CvWfXBGaoKGA8AavK3CJPzq9P8GXzWsP4MBkEWBmvqLPP">Copy</button></div>
+        <span class="txlabel">Trade · NO 5 mock USDC</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/48dCezDxU52G3PAZVHqdiX5NM79tpRzqQqZWUXgLkuC6WoodJSd6vhUdRW3QGGFmo9nvmQ96zA4wNNg3bgSLt1Bx?cluster=devnet" target="_blank" rel="noopener">48dCezDxU52G3PAZVHqdiX5NM79tpRzqQqZWUXgLkuC6WoodJSd6vhUdRW3QGGFmo9nvmQ96zA4wNNg3bgSLt1Bx</a></span><button class="copy" type="button" data-copy="48dCezDxU52G3PAZVHqdiX5NM79tpRzqQqZWUXgLkuC6WoodJSd6vhUdRW3QGGFmo9nvmQ96zA4wNNg3bgSLt1Bx">Copy</button></div>
+      </div>
+
+      <div class="pstep flip">
+        <div class="pstep-head"><div class="num">5</div><div>
+          <h3>Scoop outcome anchored: <span class="no">NO</span></h3>
+          <p>The Scoop outcome is anchored on-chain: <b class="no">NO</b>. Without the signed correction it would have been <b class="yes">YES</b> — the correction is what flipped it.</p>
+        </div></div>
+        <span class="txlabel">Outcome anchor tx</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/33ZsKQgPbxHeUpKfW4UsDUid48nkRTcSoxaJCsYu1Bf7vWrhiNB99u68468nvyiYfiodQcFkiW21Q3inTWvHctqd?cluster=devnet" target="_blank" rel="noopener">33ZsKQgPbxHeUpKfW4UsDUid48nkRTcSoxaJCsYu1Bf7vWrhiNB99u68468nvyiYfiodQcFkiW21Q3inTWvHctqd</a></span><button class="copy" type="button" data-copy="33ZsKQgPbxHeUpKfW4UsDUid48nkRTcSoxaJCsYu1Bf7vWrhiNB99u68468nvyiYfiodQcFkiW21Q3inTWvHctqd">Copy</button></div>
+      </div>
+
+      <div class="pstep pay">
+        <div class="pstep-head"><div class="num">6</div><div>
+          <h3>Market resolved to <span class="no">NO</span></h3>
+          <p>The resolve transaction carries a memo binding the market address, the Scoop outcome signature and its digest.</p>
+        </div></div>
+        <span class="txlabel">Resolve tx</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/2E3jsQXfNVsp94b7NPqdzSjFDiuz3y38KMgERE6hCACLmnjDV6RfRQZK977qpWFP6wqDEsP5aRF9ufwzMfmAAMdR?cluster=devnet" target="_blank" rel="noopener">2E3jsQXfNVsp94b7NPqdzSjFDiuz3y38KMgERE6hCACLmnjDV6RfRQZK977qpWFP6wqDEsP5aRF9ufwzMfmAAMdR</a></span><button class="copy" type="button" data-copy="2E3jsQXfNVsp94b7NPqdzSjFDiuz3y38KMgERE6hCACLmnjDV6RfRQZK977qpWFP6wqDEsP5aRF9ufwzMfmAAMdR">Copy</button></div>
+      </div>
+
+      <div class="pstep pay">
+        <div class="pstep-head"><div class="num">7</div><div>
+          <h3>Winning positions claimed</h3>
+          <p>NO holders claimed their winnings. Total paid to NO holders: <b style="color:var(--text)">29.789547 mock USDC</b>.</p>
+        </div></div>
+        <span class="txlabel">Claim · 20.173901 mock USDC</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/4Ut7EXmJUHJGrZKscPh5P8CqLS43sLzUJTVeaY2fMjnpF4wrmovsW4hKpiJpM7LMoApL4iRQ7LEmUncDSktYs3Dg?cluster=devnet" target="_blank" rel="noopener">4Ut7EXmJUHJGrZKscPh5P8CqLS43sLzUJTVeaY2fMjnpF4wrmovsW4hKpiJpM7LMoApL4iRQ7LEmUncDSktYs3Dg</a></span><button class="copy" type="button" data-copy="4Ut7EXmJUHJGrZKscPh5P8CqLS43sLzUJTVeaY2fMjnpF4wrmovsW4hKpiJpM7LMoApL4iRQ7LEmUncDSktYs3Dg">Copy</button></div>
+        <span class="txlabel">Claim · 9.615646 mock USDC</span>
+        <div class="mono"><span><a href="https://explorer.solana.com/tx/24Sq5LuxBgymSYkQyzYnHXyRmmmyMsP8CVkV45izsCYZi4yViLhBbEMpJ6oczD6oYoDtsMAUWsvKrRkzH2FX3TF3?cluster=devnet" target="_blank" rel="noopener">24Sq5LuxBgymSYkQyzYnHXyRmmmyMsP8CVkV45izsCYZi4yViLhBbEMpJ6oczD6oYoDtsMAUWsvKrRkzH2FX3TF3</a></span><button class="copy" type="button" data-copy="24Sq5LuxBgymSYkQyzYnHXyRmmmyMsP8CVkV45izsCYZi4yViLhBbEMpJ6oczD6oYoDtsMAUWsvKrRkzH2FX3TF3">Copy</button></div>
+      </div>
+
+      <button class="copy" type="button" id="copyAllSigs2" style="margin-top:14px;min-height:38px;padding:8px 14px">Copy all signatures</button>
+      <p style="color:var(--muted);font-size:13px;margin:12px 0 0">Ten transactions across the seven steps — listing anchor, market create, manifest seal, three trades, outcome anchor, resolve, and two claims — all on Solana devnet, all verifiable on Explorer.</p>
+    </div>
+
+    <p class="honesty">The market authority submits settlement; pm-AMM does not independently verify the evidence. The claim is narrower and verifiable: authority settlement linked to a signed Scoop outcome.</p>
   </section>
 
   <section id="verified">
@@ -1073,6 +1174,32 @@ var casBtn=document.getElementById('copyAllSigs');
 if(casBtn){ casBtn.addEventListener('click', function(){
   function done(){ casBtn.textContent='Copied ✓'; setTimeout(function(){ casBtn.textContent='Copy all four signatures'; },1600); }
   var t=SIGS.join('\n');
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(done); }
+  else {
+    var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta); done();
+  }
+}); }
+</script>
+<script>
+/* Copy all signatures — Public Check #2 × PREDICT pm-AMM receipt (10 txs across 7 steps). */
+var SIGS2=[
+  '5dLjoHQB6mPkEaVdA4offJJj6dK1uvANxs6ik7SB5vTLGXT5NXteMpRv8CFbxS6BYgH3x348a2jknJeLQjdTSYxv',
+  '582xskyGhCMPoi6DGn3FrUVhLDqk5zPv3hXEhezugsQzNoVkrGPh51pHnf9ddpwa8tvo4szBwtiQt9JY7wT8TwhX',
+  '2msKogTHsRJBK575unfjVfR3D5JZDYvGMvnoxaFqactgofVanSWx3f9iMCmcAYCJMQo8iUG1yNkapi8YxfpraksB',
+  '5hp4iiYHZqpiBiJ6n3CMGfbnx8GKfP92hTozuMXvP9y45ijmSCgCY2Mk5w9J5nEEEbokYW4A3U2FAwwVd6HWrF2R',
+  '23A4oWeGd3Pu9fhBXV5uMtTAEjgc8c7kFSgdUWwXVa8CvWfXBGaoKGA8AavK3CJPzq9P8GXzWsP4MBkEWBmvqLPP',
+  '48dCezDxU52G3PAZVHqdiX5NM79tpRzqQqZWUXgLkuC6WoodJSd6vhUdRW3QGGFmo9nvmQ96zA4wNNg3bgSLt1Bx',
+  '33ZsKQgPbxHeUpKfW4UsDUid48nkRTcSoxaJCsYu1Bf7vWrhiNB99u68468nvyiYfiodQcFkiW21Q3inTWvHctqd',
+  '2E3jsQXfNVsp94b7NPqdzSjFDiuz3y38KMgERE6hCACLmnjDV6RfRQZK977qpWFP6wqDEsP5aRF9ufwzMfmAAMdR',
+  '4Ut7EXmJUHJGrZKscPh5P8CqLS43sLzUJTVeaY2fMjnpF4wrmovsW4hKpiJpM7LMoApL4iRQ7LEmUncDSktYs3Dg',
+  '24Sq5LuxBgymSYkQyzYnHXyRmmmyMsP8CVkV45izsCYZi4yViLhBbEMpJ6oczD6oYoDtsMAUWsvKrRkzH2FX3TF3'
+];
+var cas2Btn=document.getElementById('copyAllSigs2');
+if(cas2Btn){ cas2Btn.addEventListener('click', function(){
+  function done(){ cas2Btn.textContent='Copied ✓'; setTimeout(function(){ cas2Btn.textContent='Copy all signatures'; },1600); }
+  var t=SIGS2.join('\n');
   if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(done); }
   else {
     var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
