@@ -185,6 +185,25 @@
   .faq-item p{margin:0;color:var(--muted);font-size:15px;max-width:880px}
   @media(max-width:900px){.steps3{grid-template-columns:1fr}}
   @media(max-width:560px){.ba{grid-template-columns:1fr}}
+  /* HERO ACTIONS + WALKTHROUGH + PROPOSAL */
+  .hero-head{font-size:clamp(24px,3.6vw,36px);letter-spacing:-.02em;line-height:1.15;margin:32px 0 0;font-weight:800;max-width:760px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+  .hact{flex:1 1 250px;max-width:350px}
+  .hact small{display:block;color:var(--muted);font-size:12.5px;margin-top:8px;line-height:1.45}
+  .wm-opt{display:block;width:100%;text-align:left;border:1px solid var(--line2);background:var(--card2);color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;min-height:42px;margin-bottom:8px}
+  .wm-opt:hover{border-color:#8b5cf6}
+  .simline{display:inline-block;color:var(--amber);font-size:12.5px;font-weight:700;border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.07);border-radius:999px;padding:6px 12px;margin:0 0 14px}
+  .checklist{border:1px solid rgba(139,92,246,.45);background:rgba(139,92,246,.06);border-radius:12px;padding:16px;margin:0 0 18px}
+  .checklist h3{margin:0 0 6px;font-size:15px}
+  .checklist p{margin:0;color:var(--muted);font-size:14px}
+  .wt-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .mbtn[disabled]{opacity:.45;cursor:not-allowed}
+  .proposal{border:1px dashed rgba(139,92,246,.55);border-radius:var(--radius);padding:18px 20px;margin-top:12px;background:rgba(139,92,246,.05)}
+  .proposal p{margin:10px 0 0;color:var(--muted);font-size:15px;max-width:880px}
+  .proposal p b{color:var(--text)}
+  .ba-why{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg2);margin:12px 0}
+  .ba-why h4{margin:0 0 6px;font-size:15px}
+  @media(max-width:700px){.wt-btns{grid-template-columns:1fr}}
   /* FOOTER */
   footer{margin-top:56px;border-top:1px solid var(--line);background:var(--bg2);padding:28px 0 44px}
   footer h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
@@ -208,12 +227,8 @@
       <a href="#faq">FAQ</a>
     </div>
     <div class="walletbox">
-      <button id="walletBtn" class="wallet-btn" type="button">Connect Wallet</button>
-      <div id="walletMenu" class="wallet-menu" hidden>
-        <div class="wm-row"><span id="wmAddr" style="font-family:'IBM Plex Mono',monospace;font-size:11.5px"></span><span id="wmTag" class="chip c-demo">DEMO</span></div>
-        <div class="wm-row muted" id="wmBal"></div>
-        <button id="disconnectBtn" class="wm-disconnect" type="button">Disconnect</button>
-      </div>
+      <button id="walletBtn" class="wallet-btn" type="button">Wallet options</button>
+      <div id="walletMenu" class="wallet-menu" hidden></div>
     </div>
   </div>
 </nav>
@@ -227,6 +242,12 @@
     <h1>Only the first<br><span class="grad">print pays.</span></h1>
     <p class="tagline">Scoop — Public Check #1</p>
     <p class="explainer">An evidence &amp; resolution layer on the pm-AMM prediction market. A capped pool pays <b style="color:var(--text)">only the first qualifying evidence per material fact</b> — commit-reveal sealed, rubric frozen at listing, mirrors score zero, and a signed correction can still flip the outcome.</p>
+    <h2 class="hero-head">See why the evidence changed the result.</h2>
+    <p class="explainer" style="margin-top:10px">Scoop rewards the first evidence that meets a market's published rules for each fact it needs to settle. In Public Check #1, a signed correction changed Trial C from PASS to FAIL. The result without the correction was YES; Scoop resolved NO.</p>
+    <div class="hero-actions">
+      <div class="hact"><a class="mbtn" href="#replay" style="margin-top:0">Watch the recorded devnet replay</a><small>Outcome, correction and transaction receipts. No wallet required.</small></div>
+      <div class="hact"><button class="mbtn ghost" type="button" id="heroTry">Try simulated evidence</button><small>Use sample evidence. No wallet extension, signatures or funds.</small></div>
+    </div>
     <div class="hero-meta">
       <span class="pill">Run date · <b>4 Dec 2026</b></span>
       <span class="pill">Network · <b>Solana devnet</b></span>
@@ -256,8 +277,8 @@
         <p class="q">Will trials A, B and C all hold PASS status at the source cutoff?</p>
         <div class="mstats">
           <div class="mstat"><label>Outcome</label><b class="no">NO</b></div>
-          <div class="mstat"><label>Final YES price</label><b>0.00</b></div>
-          <div class="mstat"><label>Pool paid out</label><b>10 mUSDC</b></div>
+          <div class="mstat"><label>Comparator without correction</label><b class="yes">YES</b></div>
+          <div class="mstat"><label>Pool paid out</label><b>10 mock USDC</b></div>
           <div class="mstat"><label>Evidence filings</label><b>6</b></div>
         </div>
         <a class="mbtn ghost" href="#replay">See the full replay ↓</a>
@@ -270,11 +291,11 @@
         <svg class="spark" id="spark-pc2" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
         <div class="mstats">
           <div class="mstat"><label>Pool (demo)</label><b>25,000 mUSDC</b></div>
-          <div class="mstat"><label>YES price</label><b class="yes">0.62</b></div>
-          <div class="mstat"><label>Evidence filings</label><b id="count-pc2">3</b></div>
-          <div class="mstat"><label>Cutoff · 31 Jan 2027</label><b class="cd" data-countdown="2027-01-31T12:00:00+07:00">—</b></div>
+          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.62</b></div>
+          <div class="mstat"><label>Sample filings</label><b id="count-pc2">3</b></div>
+          <div class="mstat"><label>Demo cutoff · 31 Jan 2027</label><b class="cd" data-countdown="2027-01-31T12:00:00+07:00">—</b></div>
         </div>
-        <button class="mbtn" type="button" data-open-market="pc2">Open market &amp; test the flow</button>
+        <button class="mbtn" type="button" data-open-market="pc2">Start the guided walkthrough</button>
       </article>
 
       <article class="mcard demo">
@@ -284,9 +305,9 @@
         <svg class="spark" id="spark-harbour" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
         <div class="mstats">
           <div class="mstat"><label>Pool (demo)</label><b>18,500 mUSDC</b></div>
-          <div class="mstat"><label>YES price</label><b class="yes">0.44</b></div>
-          <div class="mstat"><label>Evidence filings</label><b id="count-harbour">2</b></div>
-          <div class="mstat"><label>Cutoff · 14 Feb 2027</label><b class="cd" data-countdown="2027-02-14T12:00:00+07:00">—</b></div>
+          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.44</b></div>
+          <div class="mstat"><label>Sample filings</label><b id="count-harbour">2</b></div>
+          <div class="mstat"><label>Demo cutoff · 14 Feb 2027</label><b class="cd" data-countdown="2027-02-14T12:00:00+07:00">—</b></div>
         </div>
         <button class="mbtn" type="button" data-open-market="harbour">Open market &amp; test the flow</button>
       </article>
@@ -298,9 +319,9 @@
         <svg class="spark" id="spark-harborcup" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
         <div class="mstats">
           <div class="mstat"><label>Pool (demo)</label><b>30 mUSDC</b></div>
-          <div class="mstat"><label>YES price</label><b class="yes">0.37</b></div>
-          <div class="mstat"><label>Evidence filings</label><b id="count-harborcup">6</b></div>
-          <div class="mstat"><label>Cutoff · 30 May 2027</label><b class="cd" data-countdown="2027-05-30T12:00:00+07:00">—</b></div>
+          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.37</b></div>
+          <div class="mstat"><label>Sample filings</label><b id="count-harborcup">6</b></div>
+          <div class="mstat"><label>Demo cutoff · 30 May 2027</label><b class="cd" data-countdown="2027-05-30T12:00:00+07:00">—</b></div>
         </div>
         <button class="mbtn" type="button" data-open-market="harborcup">Open market &amp; test the flow</button>
       </article>
@@ -312,9 +333,9 @@
         <svg class="spark" id="spark-copperline" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
         <div class="mstats">
           <div class="mstat"><label>Pool (demo)</label><b>45 mUSDC</b></div>
-          <div class="mstat"><label>YES price</label><b class="yes">0.64</b></div>
-          <div class="mstat"><label>Evidence filings</label><b id="count-copperline">9</b></div>
-          <div class="mstat"><label>Cutoff · 5 Jul 2027</label><b class="cd" data-countdown="2027-07-05T12:00:00+07:00">—</b></div>
+          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.64</b></div>
+          <div class="mstat"><label>Sample filings</label><b id="count-copperline">9</b></div>
+          <div class="mstat"><label>Demo cutoff · 5 Jul 2027</label><b class="cd" data-countdown="2027-07-05T12:00:00+07:00">—</b></div>
         </div>
         <button class="mbtn" type="button" data-open-market="copperline">Open market &amp; test the flow</button>
       </article>
@@ -326,9 +347,9 @@
         <svg class="spark" id="spark-lumen" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
         <div class="mstats">
           <div class="mstat"><label>Pool (demo)</label><b>40 mUSDC</b></div>
-          <div class="mstat"><label>YES price</label><b class="yes">0.52</b></div>
-          <div class="mstat"><label>Evidence filings</label><b id="count-lumen">4</b></div>
-          <div class="mstat"><label>Cutoff · 8 Sep 2027</label><b class="cd" data-countdown="2027-09-08T12:00:00+07:00">—</b></div>
+          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.52</b></div>
+          <div class="mstat"><label>Sample filings</label><b id="count-lumen">4</b></div>
+          <div class="mstat"><label>Demo cutoff · 8 Sep 2027</label><b class="cd" data-countdown="2027-09-08T12:00:00+07:00">—</b></div>
         </div>
         <button class="mbtn" type="button" data-open-market="lumen">Open market &amp; test the flow</button>
       </article>
@@ -340,9 +361,9 @@
         <svg class="spark" id="spark-arunika" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg>
         <div class="mstats">
           <div class="mstat"><label>Pool (demo)</label><b>25 mUSDC</b></div>
-          <div class="mstat"><label>YES price</label><b class="yes">0.58</b></div>
-          <div class="mstat"><label>Evidence filings</label><b id="count-arunika">5</b></div>
-          <div class="mstat"><label>Cutoff · 7 Oct 2027</label><b class="cd" data-countdown="2027-10-07T12:00:00+07:00">—</b></div>
+          <div class="mstat"><label>Simulated YES quote</label><b class="yes">0.58</b></div>
+          <div class="mstat"><label>Sample filings</label><b id="count-arunika">5</b></div>
+          <div class="mstat"><label>Demo cutoff · 7 Oct 2027</label><b class="cd" data-countdown="2027-10-07T12:00:00+07:00">—</b></div>
         </div>
         <button class="mbtn" type="button" data-open-market="arunika">Open market &amp; test the flow</button>
       </article>
@@ -370,6 +391,10 @@
       <article class="step"><h3>Rules fixed before submissions arrive</h3><p>The rubric is frozen at listing and evidence is commit–reveal sealed, so the rules can't move after the evidence starts coming in.</p></article>
       <article class="step"><h3>Corrections are payable</h3><p>A qualifying correction earns like any first print — and when it replaces a fact the resolution depends on, it can change the resolution.</p></article>
     </div>
+    <div class="proposal">
+      <span class="chip c-demo">PILOT PROPOSAL — NOT ADOPTION</span>
+      <p><b>Pilot proposal:</b> a market operator funds a capped evidence pool for one multi-fact market. We will measure time to the first qualifying submission, the share of duplicate filings, and operator review minutes.</p>
+    </div>
   </section>
 
   <section id="replay">
@@ -383,6 +408,8 @@
       <div class="rrow"><span class="rlabel">Sealed-manifest anchor</span><a class="txlink" href="https://explorer.solana.com/tx/3Uhm5oxf8toLs1YwRhY8ZFfJKkzy4v29mXb924atvKreLGkBZ7viHHSSkB6bybUdb9b6KbN1CBaCMzYS6RmUzxaw?cluster=devnet" target="_blank" rel="noopener">3Uhm5oxf8toLs1YwRhY8ZFfJKkzy4v29mXb924atvKreLGkBZ7viHHSSkB6bybUdb9b6KbN1CBaCMzYS6RmUzxaw</a></div>
       <div class="rrow"><span class="rlabel">Award · fact abStatus — 5 mUSDC</span><a class="txlink" href="https://explorer.solana.com/tx/3c1VCwbP7oTYf7G9vn2BJmHjQph4jGnz2pF9Luc36obeRmzB81deFb4JsRdQEnSeKCb9Lff1yhtbybHCmjMs4Kz6?cluster=devnet" target="_blank" rel="noopener">3c1VCwbP7oTYf7G9vn2BJmHjQph4jGnz2pF9Luc36obeRmzB81deFb4JsRdQEnSeKCb9Lff1yhtbybHCmjMs4Kz6</a></div>
       <div class="rrow"><span class="rlabel">Award · fact cStatus — 5 mUSDC</span><a class="txlink" href="https://explorer.solana.com/tx/5aRy5XQsBock6GyEUMibQMswZ9hrkG9TJ7Rr3atthMajVuY3HadvbYxL3n1B4WmFGb59KdResiFQqHgw2Z9tHgQj?cluster=devnet" target="_blank" rel="noopener">5aRy5XQsBock6GyEUMibQMswZ9hrkG9TJ7Rr3atthMajVuY3HadvbYxL3n1B4WmFGb59KdResiFQqHgw2Z9tHgQj</a></div>
+      <button class="copy" type="button" id="copyAllSigs" style="margin-top:14px;min-height:38px;padding:8px 14px">Copy all four signatures</button>
+      <p style="color:var(--muted);font-size:13px;margin:12px 0 0">Explorer may prompt for browser verification. You can copy the signatures and look them up on Solana devnet. The publication and manifest entries are anchors; the award entries are token transfers.</p>
     </div>
 
     <div class="timeline">
@@ -399,8 +426,8 @@
       <div class="titem">
         <div class="tcard">
           <h3>2 · The check: three trial-status facts</h3>
-          <p>The market asks about three trial-status facts — <b style="color:var(--text)">A, B and C</b>. Evidence was committed and sealed before the source cutoff, <b style="color:var(--text)">5 Dec 12:00 WIB</b>, so no filing could be copied or backdated after the fact.</p>
-          <div class="facts"><span class="fact"><b>Fact A</b> trial status</span><span class="fact"><b>Fact B</b> trial status</span><span class="fact"><b>Fact C</b> trial status</span></div>
+          <p>The market asks about three trial-status facts — <b style="color:var(--text)">A, B and C</b>. The replay reports that evidence was sealed before the cutoff. The program did not enforce the cutoff.</p>
+          <div class="facts"><span class="fact"><b>Fact A</b> trial status</span><span class="fact"><b>Fact B</b> trial status</span><span class="fact"><b>Fact C</b> trial status</span><span class="fact"><b>Source cutoff</b> 5 Dec 12:00 WIB</span></div>
         </div>
       </div>
 
@@ -410,14 +437,14 @@
           <p>Six filings were revealed and scored against the frozen rubric, in order. Three were accepted as qualifying prints; three scored zero. Awards are paid per fact, not per filing — see step 6.</p>
           <div class="tablewrap">
             <table>
-              <thead><tr><th>#</th><th>Verdict</th><th>Result</th></tr></thead>
+              <thead><tr><th>#</th><th>Fact</th><th>Verdict</th><th>Reason</th><th>Award</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td><span class="chip c-acc">ACCEPTED</span></td><td>Qualifying print</td></tr>
-                <tr><td>2</td><td><span class="chip c-zero">DUPLICATE</span></td><td>Scores zero</td></tr>
-                <tr><td>3</td><td><span class="chip c-zero">MIRROR_OR_PARAPHRASE</span></td><td>Scores zero</td></tr>
-                <tr><td>4</td><td><span class="chip c-zero">NON_MATERIAL_CORROBORATION</span></td><td>Scores zero</td></tr>
-                <tr><td>5</td><td><span class="chip c-acc">ACCEPTED</span></td><td>Qualifying print</td></tr>
-                <tr><td>6</td><td><span class="chip c-acc">ACCEPTED</span></td><td>Qualifying print</td></tr>
+                <tr><td>1</td><td>abStatus</td><td><span class="chip c-acc">ACCEPTED</span></td><td>First qualifying print for the fact</td><td><b>5 mUSDC</b></td></tr>
+                <tr><td>2</td><td>abStatus</td><td><span class="chip c-zero">DUPLICATE</span></td><td>Exact repeat of an earlier print — scores zero</td><td>0</td></tr>
+                <tr><td>3</td><td>abStatus</td><td><span class="chip c-zero">MIRROR_OR_PARAPHRASE</span></td><td>Mirror of the first print — scores zero</td><td>0</td></tr>
+                <tr><td>4</td><td>cStatus</td><td><span class="chip c-zero">NON_MATERIAL_CORROBORATION</span></td><td>Corroboration with no new material fact — scores zero</td><td>0</td></tr>
+                <tr><td>5</td><td>cStatus</td><td><span class="chip c-acc">ACCEPTED</span></td><td>Qualifying print — superseded by the signed correction before the cutoff</td><td>0</td></tr>
+                <tr><td>6</td><td>cStatus</td><td><span class="chip c-acc">ACCEPTED · CORRECTION</span></td><td>Signed correction — Trial C PASS → FAIL</td><td><b>5 mUSDC</b></td></tr>
               </tbody>
             </table>
           </div>
@@ -434,6 +461,12 @@
             <div class="ba-col after"><span class="ba-tag">AFTER</span><p>Trial C status: <b style="color:var(--red)">FAIL</b> (signed correction)</p></div>
           </div>
           <p class="contrast">Comparator: <b class="yes">YES</b> &nbsp;/&nbsp; Scoop resolution: <b class="no">NO</b></p>
+          <div class="ba-why">
+            <h4>Why Trial C changed the result</h4>
+            <p>Public Check #1 asked whether A, B and C all held PASS at the cutoff. The replay shows an initial PASS for Trial C and a signed correction to FAIL. With the correction applied, the all-PASS condition no longer held.</p>
+            <p class="contrast">Without the correction: <b class="yes">YES</b> · Scoop resolution: <b class="no">NO</b></p>
+            <p style="margin:0">Operator-mediated settlement. Timing is not enforced by the program.</p>
+          </div>
           <p>The correction replaced the fact the resolution depended on — Trial C's status — so the outcome flipped with it.</p>
           <div class="mono"><span>Manifest digest&nbsp; 455e4fa376a194908b68d0a0977e740107da8c236e2097115c1b3b3c1dc7a7c0</span><button class="copy" data-copy="455e4fa376a194908b68d0a0977e740107da8c236e2097115c1b3b3c1dc7a7c0">Copy</button></div>
           <p><a class="txlink" href="https://explorer.solana.com/tx/3Uhm5oxf8toLs1YwRhY8ZFfJKkzy4v29mXb924atvKreLGkBZ7viHHSSkB6bybUdb9b6KbN1CBaCMzYS6RmUzxaw?cluster=devnet" target="_blank" rel="noopener">View manifest anchor tx on Explorer ↗</a></p>
@@ -596,36 +629,47 @@ function fakeAddress(){
 }
 function renderWallet(){
   var btn=document.getElementById('walletBtn'), menu=document.getElementById('walletMenu');
-  if(!wallet){ btn.textContent='Connect Wallet'; btn.classList.remove('connected'); menu.hidden=true; return; }
-  btn.textContent=truncAddr(wallet.address)+(wallet.demo?' · DEMO':'');
+  if(!wallet){
+    btn.textContent='Wallet options'; btn.classList.remove('connected');
+    menu.innerHTML='<div class="wm-row muted" style="margin-bottom:10px">Optional — the replay needs no wallet, and the walkthrough uses demo identities.</div>'+
+      '<button class="wm-opt" type="button" id="optPhantom">Connect Phantom (optional)</button>'+
+      '<button class="wm-opt" type="button" id="optDemo">Continue with demo wallet</button>'+
+      '<div class="wm-row muted" id="wmNote" style="margin:8px 0 0"></div>';
+    var op=document.getElementById('optPhantom'), od=document.getElementById('optDemo');
+    if(op){ op.addEventListener('click', connectPhantom); }
+    if(od){ od.addEventListener('click', function(){ wallet={ address: fakeAddress(), demo:true }; renderWallet(); renderModalWallet(); }); }
+    return;
+  }
+  btn.textContent=(wallet.demo?'Demo wallet · ':'')+truncAddr(wallet.address);
   btn.classList.add('connected');
-  document.getElementById('wmAddr').textContent=wallet.address;
-  document.getElementById('wmTag').style.display=wallet.demo?'':'none';
-  document.getElementById('wmBal').textContent= wallet.demo ? 'Balance · 1,000 mUSDC (demo — no real funds)' : 'Connected via Phantom · devnet demo page';
+  menu.innerHTML='<div class="wm-row"><span style="font-family:\'IBM Plex Mono\',monospace;font-size:11.5px">'+esc(wallet.address)+'</span>'+(wallet.demo?'<span class="chip c-demo">DEMO</span>':'')+'</div>'+
+    '<div class="wm-row muted">'+(wallet.demo?'Demo wallet · local session · no funds':'Connected via Phantom · devnet demo page')+'</div>'+
+    '<div class="wm-row muted">'+(wallet.demo?'Balance · 1,000 mock USDC (simulated balance)':'Balance not shown on this demo page')+'</div>'+
+    '<button id="disconnectBtn" class="wm-disconnect" type="button">Disconnect</button>';
+  document.getElementById('disconnectBtn').addEventListener('click', disconnectWallet);
 }
-function connectWallet(){
+function connectPhantom(){
   if(window.solana && typeof window.solana.connect==='function'){
-    return window.solana.connect().then(function(res){
+    window.solana.connect().then(function(res){
       wallet={ address: res.publicKey.toString(), demo:false };
       renderWallet(); renderModalWallet();
     }).catch(function(){ /* user rejected — stay disconnected */ });
+    return;
   }
-  wallet={ address: fakeAddress(), demo:true, balance:1000 };
-  renderWallet(); renderModalWallet();
-  return Promise.resolve();
+  var n=document.getElementById('wmNote');
+  if(n){ n.textContent='Phantom is not installed in this browser — continue with the demo wallet instead.'; }
+}
+function disconnectWallet(){
+  if(window.solana && typeof window.solana.disconnect==='function'){ try{ window.solana.disconnect(); }catch(e){} }
+  wallet=null; renderWallet(); renderModalWallet();
 }
 document.getElementById('walletBtn').addEventListener('click', function(){
   var menu=document.getElementById('walletMenu');
-  if(!wallet){ connectWallet(); return; }
   menu.hidden=!menu.hidden;
-});
-document.getElementById('disconnectBtn').addEventListener('click', function(){
-  if(window.solana && typeof window.solana.disconnect==='function'){ try{ window.solana.disconnect(); }catch(e){} }
-  wallet=null; renderWallet(); renderModalWallet();
 });
 document.addEventListener('click', function(e){
   var box=document.querySelector('.walletbox'), menu=document.getElementById('walletMenu');
-  if(wallet && box && !box.contains(e.target)){ menu.hidden=true; }
+  if(box && menu && !box.contains(e.target)){ menu.hidden=true; }
 });
 
 /* ---------- markets + test flow ---------- */
@@ -637,6 +681,27 @@ var MARKETS={
   lumen:{ name:'Lumen-1 Lunar Flyby', question:'Will Lumen-1 pass within 500 km of the Moon\u2019s surface by 31 Aug 2027?', pool:'40 mUSDC', yes:'0.52', cutoffISO:'2027-09-08T12:00:00+07:00', cutoffLabel:'8 Sep 2027 · 12:00 WIB', facts:['Flyby occurred by 31 Aug 2027','Closest approach within 500 km','Signal received after flyby'], factsDetail:[['Flyby occurred by 31 Aug 2027','First mission telemetry or agency bulletin confirming closest approach before the deadline.'],['Closest approach within 500 km','Published trajectory data must put closest approach at 500 km or less from the lunar surface.'],['Signal received after flyby','A post-flyby signal confirmation from the mission\u2019s tracking network.']], seed:37, base:.52 },
   arunika:{ name:'Kota Arunika Bus Corridor', question:'Will Kota Arunika open its Taman Barat–Pasar Timur electric bus corridor to paying passengers by 30 Sep 2027?', pool:'25 mUSDC', yes:'0.58', cutoffISO:'2027-10-07T12:00:00+07:00', cutoffLabel:'7 Oct 2027 · 12:00 WIB', facts:['Corridor opened to paying passengers','Full route served end to end','Electric buses in service'], factsDetail:[['Corridor opened to paying passengers','First official notice or fare record showing paying passengers carried by 30 Sep 2027.'],['Full route served end to end','Service must run the full Taman Barat–Pasar Timur route, not a partial segment.'],['Electric buses in service','Vehicles on the corridor must be electric buses from the city\u2019s procured fleet.']], seed:43, base:.58 }
 };
+/* Pinned primary-source fixtures, keyed by fact. A filing qualifies ONLY when it
+   uses the pinned source for its fact — free text has no provenance (Qualia round-2 rule). */
+var FIXTURES={
+  'Trial D status':'Fictional pinned registry snapshot: Trial D was PASS at the demo cutoff.',
+  'Trial E status':'Fictional pinned registry snapshot: Trial E was PASS at the demo cutoff.',
+  'Trial G status':'Harbour authority bulletin, 10 Dec 2026 — Trial G status PASS.',
+  'Trial H status':'Harbour authority bulletin, 10 Dec 2026 — Trial H status PASS.',
+  'Match result — Rovers win':'League match record, full-time: Harbor Rovers 2–0 Northgate — Rovers win the final.',
+  'Clean sheet — zero conceded':'Official scoresheet: Rovers conceded 0 goals in the final.',
+  'Final played as scheduled':'League fixture record: the final was played and completed as scheduled on 30 May 2027.',
+  'Protocol v3 activated on mainnet':'Copperline release notes, block 18,442,010: protocol v3 rules activated on mainnet.',
+  'Activation retained for 24 hours':'Node operator status log: v3 active continuously through the first 24 hours after activation.',
+  'No emergency revert issued':'Copperline status page, 6 Jul 2027: no emergency revert notice issued during the 24-hour window.',
+  'Flyby occurred by 31 Aug 2027':'Mission bulletin: Lumen-1 completed lunar closest approach on 28 Aug 2027.',
+  'Closest approach within 500 km':'Published trajectory solution: closest approach 412 km above the lunar surface.',
+  'Signal received after flyby':'Tracking network log: post-flyby signal from Lumen-1 received and locked on 28 Aug 2027.',
+  'Corridor opened to paying passengers':'City transport notice: the Taman Barat–Pasar Timur corridor opens to fare-paying passengers on 22 Sep 2027.',
+  'Full route served end to end':'First-day service report: buses ran the full route, both termini served.',
+  'Electric buses in service':'City fleet record: electric buses from the procured fleet operated the corridor on opening day.'
+};
+function fixtureFor(id, fact){ return FIXTURES[fact] || null; }
 var MSTATE={
   pc2:{ covered:{ 'Trial D status':true }, filings:[
     { fact:'Trial D status', text:'Trial registry snapshot, 12 Dec 2026 — Trial D listed as PASS (primary registry entry).', verdict:'ACCEPTED' },
@@ -680,22 +745,29 @@ var MSTATE={
     { fact:'Corridor opened to paying passengers', text:'City transport notice: the Taman Barat–Pasar Timur corridor opens to fare-paying passengers on 22 Sep 2027.', verdict:'DUPLICATE' }
   ]}
 };
-var currentMarket=null, pendingCommit=null;
+var currentMarket=null, pendingCommits={}, currentFixture=null;
 function chipFor(v){ return v==='ACCEPTED' ? 'c-acc' : 'c-zero'; }
 function renderFilings(id){
   var box=document.getElementById('mmFilings'); if(!box) return;
   box.innerHTML=MSTATE[id].filings.map(function(f){
-    return '<div class="filing"><p><span class="ffact">'+esc(f.fact)+'</span> — '+esc(f.text)+'</p><span class="chip '+chipFor(f.verdict)+'">'+esc(f.verdict)+'</span></div>';
+    return '<div class="filing"><p><span class="ffact">'+esc(f.fact)+'</span>'+(f.by?' · <span style="color:var(--muted2)">'+esc(f.by)+'</span>':'')+' — '+esc(f.text)+'</p><span class="chip '+chipFor(f.verdict)+'">'+esc(f.verdict)+'</span></div>';
   }).join('');
 }
 function renderModalWallet(){
   var box=document.getElementById('mmWallet'); if(!box) return;
   if(wallet){
-    box.innerHTML='<div class="notice" style="border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.06)">Connected as <b>'+esc(truncAddr(wallet.address))+'</b>'+(wallet.demo?' · <b>DEMO wallet</b> · balance 1,000 mUSDC (demo)':' · via Phantom')+' — you can commit evidence below.</div>';
+    box.innerHTML='<div class="notice" style="border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.06)">Connected as <b>'+esc(truncAddr(wallet.address))+'</b>'+(wallet.demo?' · <b>Demo wallet · local session · no funds</b> · 1,000 mock USDC (simulated balance)':' · via Phantom')+' — you can commit evidence below.</div>';
   } else {
-    box.innerHTML='<div class="notice">Connect a wallet to commit evidence. No wallet extension? You\u2019ll get a clearly-labelled <b>demo wallet</b> instead.<br><button class="mbtn" type="button" id="mmConnect" style="max-width:260px">Connect Wallet</button></div>';
-    var b=document.getElementById('mmConnect');
-    if(b){ b.addEventListener('click', function(){ connectWallet(); }); }
+    box.innerHTML='<div class="notice">Connect a wallet to commit evidence. No wallet extension? Continue with the clearly-labelled <b>demo wallet</b> instead.<br><button class="mbtn" type="button" id="mmDemo" style="max-width:260px;margin-top:4px">Continue with demo wallet</button> <button class="mbtn ghost" type="button" id="mmPhantom" style="max-width:280px;margin-top:4px">Connect Phantom (optional)</button><div id="mmNote" style="color:var(--muted);font-size:13px;margin-top:8px"></div></div>';
+    var bd=document.getElementById('mmDemo'), bp=document.getElementById('mmPhantom');
+    if(bd){ bd.addEventListener('click', function(){ wallet={ address: fakeAddress(), demo:true }; renderWallet(); renderModalWallet(); }); }
+    if(bp){ bp.addEventListener('click', function(){
+      if(window.solana && typeof window.solana.connect==='function'){
+        window.solana.connect().then(function(res){ wallet={ address: res.publicKey.toString(), demo:false }; renderWallet(); renderModalWallet(); }).catch(function(){});
+      } else {
+        var n=document.getElementById('mmNote'); if(n){ n.textContent='Phantom is not installed in this browser — the demo wallet works fine for this simulation.'; }
+      }
+    }); }
   }
 }
 function sha256hex(str){
@@ -711,7 +783,8 @@ function sha256hex(str){
   return Promise.resolve('fallback-'+(h2>>>0).toString(16)+(h1>>>0).toString(16));
 }
 function openMarket(id){
-  currentMarket=id; pendingCommit=null;
+  if(id==='pc2'){ renderWalkthrough(); return; }
+  currentMarket=id; currentFixture=null;
   var M=MARKETS[id];
   var factsOpts=M.facts.map(function(f){ return '<option value="'+esc(f)+'">'+esc(f)+'</option>'; }).join('');
   var factsHtml=(M.factsDetail||[]).map(function(fd){ return '<div class="filing"><p><span class="ffact">'+esc(fd[0])+'</span> — '+esc(fd[1])+'</p></div>'; }).join('');
@@ -721,9 +794,9 @@ function openMarket(id){
     '<p class="sub" style="margin-bottom:16px">'+esc(M.question)+'</p>'+
     '<div class="mstats">'+
       '<div class="mstat"><label>Pool (demo)</label><b>'+esc(M.pool)+'</b></div>'+
-      '<div class="mstat"><label>YES price (simulated)</label><b class="yes">'+esc(M.yes)+'</b></div>'+
-      '<div class="mstat"><label>Evidence filings</label><b id="mmCount">'+MSTATE[id].filings.length+'</b></div>'+
-      '<div class="mstat"><label>Cutoff · '+esc(M.cutoffLabel)+'</label><b class="cd" data-countdown="'+M.cutoffISO+'">—</b></div>'+
+      '<div class="mstat"><label>Simulated YES quote</label><b class="yes">'+esc(M.yes)+'</b></div>'+
+      '<div class="mstat"><label>Sample filings</label><b id="mmCount">'+MSTATE[id].filings.length+'</b></div>'+
+      '<div class="mstat"><label>Demo cutoff · '+esc(M.cutoffLabel)+'</label><b class="cd" data-countdown="'+M.cutoffISO+'">—</b></div>'+
     '</div>'+
     '<div class="chart" id="mmChart" style="margin-top:18px"></div>'+
     '<div class="legend"><span><i class="swatch"></i> YES price</span><span>Simulated price history — generated for this demo, not live market data</span></div>'+
@@ -735,7 +808,9 @@ function openMarket(id){
     '<div id="mmWallet"></div>'+
     '<form class="form" id="mmForm">'+
       '<label for="mmFact">Fact</label><select id="mmFact">'+factsOpts+'</select>'+
-      '<label for="mmText">Evidence — source text or link</label><textarea id="mmText" placeholder="Paste the primary-source text or a link to it\u2026"></textarea>'+
+      '<button class="mbtn ghost" type="button" id="mmFixture" style="margin-top:12px">Use pinned primary-source sample for this fact</button>'+
+      '<p style="color:var(--muted);font-size:13px;margin:8px 0 0">A qualifying filing must use the pinned primary source for its fact. Free text — typed or edited — has no source provenance and scores zero.</p>'+
+      '<label for="mmText">Evidence — source text or link</label><textarea id="mmText" placeholder="Load the pinned sample above, or type your own text\u2026"></textarea>'+
       '<button class="mbtn" type="submit" style="margin-top:16px">Commit — seal with SHA-256</button>'+
     '</form>'+
     '<div id="mmCommit"></div><div id="mmReveal"></div>';
@@ -746,11 +821,33 @@ function openMarket(id){
   modal.hidden=false; document.body.style.overflow='hidden';
   document.querySelector('.modal-panel').scrollTop=0;
   document.getElementById('mmForm').addEventListener('submit', onCommit);
+  document.getElementById('mmFixture').addEventListener('click', function(){
+    var f=document.getElementById('mmFact').value, fx=fixtureFor(id, f);
+    if(fx){ document.getElementById('mmText').value=fx; currentFixture={ fact:f, text:fx }; }
+  });
+  document.getElementById('mmFact').addEventListener('change', function(){ currentFixture=null; });
+  renderPending(id);
 }
 function closeMarket(){
   document.getElementById('marketModal').hidden=true;
   document.body.style.overflow='';
-  currentMarket=null; pendingCommit=null;
+  currentMarket=null;
+  /* Pending commits intentionally survive closing the modal within this tab (page state only — no storage). */
+}
+function renderPending(id){
+  var pc=pendingCommits[id], commitBox=document.getElementById('mmCommit'), revealBox=document.getElementById('mmReveal');
+  if(!commitBox || !revealBox) return;
+  if(!pc){ commitBox.innerHTML=''; revealBox.innerHTML=''; return; }
+  commitBox.innerHTML='<p style="margin:16px 0 6px"><span class="chip c-acc">SEALED · COMMITTED (DEMO)</span></p>'+
+    '<div class="mono"><span>SHA-256&nbsp; '+pc.hash+'</span><button class="copy" type="button" data-copy="'+pc.hash+'">Copy</button></div>'+
+    '<p style="color:var(--muted);font-size:13.5px;margin:0">Your evidence is sealed under this hash — in a live market the hash is anchored before the cutoff, so the reveal can\u2019t be backdated or copied.</p>'+
+    '<button class="mbtn ghost" type="button" id="mmDiscard" style="margin-top:12px;max-width:220px">Discard commit</button>';
+  var cp=commitBox.querySelector('.copy');
+  if(cp){ cp.addEventListener('click', function(){ if(navigator.clipboard){ navigator.clipboard.writeText(pc.hash); } cp.textContent='Copied ✓'; setTimeout(function(){ cp.textContent='Copy'; },1400); }); }
+  var dc=document.getElementById('mmDiscard');
+  if(dc){ dc.addEventListener('click', function(){ delete pendingCommits[id]; renderPending(id); }); }
+  revealBox.innerHTML='<p class="simcap">Hash computed in your browser · nothing submitted on-chain</p><button class="mbtn" type="button" id="mmRevealBtn" style="margin-top:10px">Reveal &amp; score against the rubric</button>';
+  document.getElementById('mmRevealBtn').addEventListener('click', onReveal);
 }
 function onCommit(e){
   e.preventDefault();
@@ -759,37 +856,181 @@ function onCommit(e){
   if(!wallet){ renderModalWallet(); commitBox.innerHTML='<div class="notice">Connect a wallet first — the demo wallet works fine for this simulation.</div>'; return; }
   var fact=document.getElementById('mmFact').value;
   var text=document.getElementById('mmText').value.trim();
-  if(!text){ commitBox.innerHTML='<div class="notice">Add the evidence text or a link first — an empty filing can\u2019t be sealed.</div>'; return; }
+  if(!text){ commitBox.innerHTML='<div class="notice">Add the evidence text or load the pinned sample first — an empty filing can\u2019t be sealed.</div>'; return; }
   var id=currentMarket;
+  var isFixture=!!(currentFixture && currentFixture.fact===fact && currentFixture.text===text);
   sha256hex(wallet.address+'|'+id+'|'+fact+'|'+text).then(function(hash){
-    pendingCommit={ market:id, fact:fact, text:text, hash:hash };
-    commitBox.innerHTML='<p style="margin:16px 0 6px"><span class="chip c-acc">SEALED · COMMITTED (DEMO)</span></p>'+
-      '<div class="mono"><span>SHA-256&nbsp; '+hash+'</span><button class="copy" type="button" data-copy="'+hash+'">Copy</button></div>'+
-      '<p style="color:var(--muted);font-size:13.5px;margin:0">Your evidence is sealed under this hash — in a live market the hash is anchored before the cutoff, so the reveal can\u2019t be backdated or copied.</p>';
-    var cp=commitBox.querySelector('.copy');
-    if(cp){ cp.addEventListener('click', function(){ if(navigator.clipboard){ navigator.clipboard.writeText(hash); } cp.textContent='Copied ✓'; setTimeout(function(){ cp.textContent='Copy'; },1400); }); }
-    revealBox.innerHTML='<p class="simcap">Hash computed in your browser · nothing submitted on-chain</p><button class="mbtn" type="button" id="mmRevealBtn" style="margin-top:10px">Reveal &amp; score against the rubric</button>';
-    document.getElementById('mmRevealBtn').addEventListener('click', onReveal);
+    pendingCommits[id]={ market:id, fact:fact, text:text, hash:hash, fixture:isFixture, identity:wallet.address };
+    renderPending(id);
   });
 }
 function onReveal(){
-  if(!pendingCommit) return;
-  var id=pendingCommit.market, st=MSTATE[id];
-  var norm=pendingCommit.text.trim().toLowerCase(), verdict, why;
-  var dup=st.filings.some(function(f){ return f.text.trim().toLowerCase()===norm; });
-  if(dup){ verdict='DUPLICATE'; why='This exact evidence text was already filed — duplicates score zero under the frozen rubric.'; }
-  else if(st.covered[pendingCommit.fact]){ verdict='NON_MATERIAL_CORROBORATION'; why='This fact already has a qualifying first print — later corroboration with no new material fact scores zero.'; }
-  else { verdict='ACCEPTED'; why='First qualifying print for this fact — in a live market, this filing would take the fact\u2019s award.'; }
-  st.filings.push({ fact:pendingCommit.fact, text:pendingCommit.text, verdict:verdict });
-  if(verdict==='ACCEPTED'){ st.covered[pendingCommit.fact]=true; }
+  var id=currentMarket, pc=pendingCommits[id];
+  if(!pc) return;
+  var st=MSTATE[id];
+  var verdict, why, reward=0;
+  /* Eligibility FIRST: only the pinned primary source for the fact can qualify. */
+  if(!pc.fixture){
+    verdict='NOT_QUALIFYING';
+    why='The frozen rule requires the pinned primary source for this fact. Free text has no source provenance.';
+  } else if(st.acceptedBy && st.acceptedBy[pc.fact]){
+    if(st.acceptedBy[pc.fact]===pc.identity){
+      verdict='DUPLICATE';
+      why='Exact repeat of the accepted filing from the same identity — duplicates score zero.';
+    } else {
+      verdict='MIRROR_OR_PARAPHRASE';
+      why='The same pinned source reposted from a different identity after acceptance — mirrors score zero.';
+    }
+  } else if(st.covered[pc.fact]){
+    verdict='NON_MATERIAL_CORROBORATION';
+    why='This fact already has a qualifying first print — later corroboration with no new material fact scores zero.';
+  } else {
+    verdict='ACCEPTED'; reward=5;
+    why='First qualifying print for this fact — in a live market, this filing would take the fact\u2019s award.';
+    st.covered[pc.fact]=true;
+    st.acceptedBy=st.acceptedBy||{}; st.acceptedBy[pc.fact]=pc.identity;
+  }
+  st.filings.push({ fact:pc.fact, text:pc.text, verdict:verdict, by:truncAddr(pc.identity) });
   renderFilings(id);
   var mc=document.getElementById('mmCount'); if(mc){ mc.textContent=st.filings.length; }
   var cc=document.getElementById('count-'+id); if(cc){ cc.textContent=st.filings.length; }
-  document.getElementById('mmReveal').innerHTML='<div class="notice" style="border-color:rgba(139,92,246,.4);background:rgba(139,92,246,.07)"><span class="chip '+chipFor(verdict)+'">'+verdict+'</span><p style="margin:8px 0 0;color:var(--muted)">Simulated verdict — '+esc(why)+'</p></div>';
+  document.getElementById('mmReveal').innerHTML='<div class="notice" style="border-color:rgba(139,92,246,.4);background:rgba(139,92,246,.07)"><span class="chip '+chipFor(verdict)+'">'+verdict+'</span><p style="margin:8px 0 0;color:var(--muted)">Simulated verdict — '+esc(why)+'</p><p style="margin:6px 0 0;color:var(--muted)">Simulated reward: <b style="color:var(--text)">'+reward+' mock USDC</b></p></div>';
   document.getElementById('mmCommit').innerHTML='';
   document.getElementById('mmText').value='';
-  pendingCommit=null;
+  currentFixture=null;
+  delete pendingCommits[id];
 }
+/* ---------- guided walkthrough — Public Check #2 (single fact: Trial D status) ---------- */
+var WT={ filings:[], accepted:false, acceptedIdentity:null, identity:'Reporter A', loaded:null };
+var WT_FACT='Trial D status';
+var WT_SOURCE='Fictional pinned registry snapshot: Trial D was PASS at the demo cutoff.';
+var WT_NONSOURCE='This is a demo test, not a registry entry.';
+function renderWtFilings(){
+  var box=document.getElementById('wtFilings'); if(!box) return;
+  if(!WT.filings.length){ box.innerHTML='<p style="color:var(--muted);font-size:13.5px;margin:4px 0 0">No filings yet — load a sample above and commit it.</p>'; }
+  else {
+    box.innerHTML=WT.filings.map(function(f){
+      return '<div class="filing"><p><span class="ffact">'+esc(f.fact)+'</span> · <span style="color:var(--muted2)">'+esc(f.by)+'</span> — '+esc(f.text)+'</p><span class="chip '+chipFor(f.verdict)+'">'+esc(f.verdict)+'</span></div>';
+    }).join('');
+  }
+  var mc=document.getElementById('mmCount'); if(mc){ mc.textContent=WT.filings.length; }
+  var cc=document.getElementById('count-pc2'); if(cc){ cc.textContent=WT.filings.length; }
+}
+function renderWtPending(){
+  var pc=pendingCommits.pc2, cb=document.getElementById('mmCommit'), rb=document.getElementById('mmReveal');
+  if(!cb || !rb) return;
+  if(!pc){ cb.innerHTML=''; return; }
+  cb.innerHTML='<p style="margin:16px 0 6px"><span class="chip c-acc">SEALED · COMMITTED (DEMO)</span></p>'+
+    '<div class="mono"><span>SHA-256&nbsp; '+pc.hash+'</span><button class="copy" type="button" data-copy="'+pc.hash+'">Copy</button></div>'+
+    '<p style="color:var(--muted);font-size:13.5px;margin:0">Committed locally. SHA-256 computed in your browser. Nothing submitted on-chain.</p>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="mbtn" type="button" id="wtRevealBtn" style="flex:1 1 200px;margin-top:0">Reveal &amp; score against the rubric</button><button class="mbtn ghost" type="button" id="wtDiscard" style="flex:1 1 160px;margin-top:0">Discard commit</button></div>';
+  var cp=cb.querySelector('.copy');
+  if(cp){ cp.addEventListener('click', function(){ if(navigator.clipboard){ navigator.clipboard.writeText(pc.hash); } cp.textContent='Copied ✓'; setTimeout(function(){ cp.textContent='Copy'; },1400); }); }
+  document.getElementById('wtRevealBtn').addEventListener('click', onWtReveal);
+  document.getElementById('wtDiscard').addEventListener('click', function(){ delete pendingCommits.pc2; renderWtPending(); rb.innerHTML=''; });
+}
+function onWtCommit(e){
+  e.preventDefault();
+  var ta=document.getElementById('mmText');
+  var text=ta.value.trim();
+  var rb=document.getElementById('mmReveal'); if(rb){ rb.innerHTML=''; }
+  if(!text){ document.getElementById('mmCommit').innerHTML='<div class="notice">Load a sample above or type evidence first — an empty filing can\u2019t be sealed.</div>'; return; }
+  var isFixture=(WT.loaded==='source' && text===WT_SOURCE);
+  var identity=WT.identity;
+  sha256hex(identity+'|pc2|'+WT_FACT+'|'+text).then(function(hash){
+    pendingCommits.pc2={ market:'pc2', fact:WT_FACT, text:text, hash:hash, fixture:isFixture, identity:identity };
+    renderWtPending();
+  });
+}
+function onWtReveal(){
+  var pc=pendingCommits.pc2; if(!pc) return;
+  var verdict, html;
+  if(!pc.fixture){
+    verdict='NOT_QUALIFYING';
+    html='<b>Not qualifying · 0 mock USDC.</b> The frozen rule requires the pinned primary source for this fact. Trial D status remains unclaimed.';
+  } else if(!WT.accepted){
+    verdict='ACCEPTED'; WT.accepted=true; WT.acceptedIdentity=pc.identity;
+    html='<b>Accepted · 5 mock USDC (simulated).</b> This is the first qualifying filing for Trial D.';
+  } else if(pc.identity!==WT.acceptedIdentity){
+    verdict='MIRROR_OR_PARAPHRASE';
+    html='<b>Mirror · 0 mock USDC.</b> A copy of a record that already earned the award scores zero.';
+  } else {
+    verdict='DUPLICATE';
+    html='<b>Duplicate · 0 mock USDC.</b> Exact repeat of the accepted filing scores zero.';
+  }
+  WT.filings.push({ fact:WT_FACT, text:pc.text, verdict:verdict, by:pc.identity });
+  delete pendingCommits.pc2;
+  document.getElementById('mmCommit').innerHTML='';
+  document.getElementById('mmReveal').innerHTML='<div class="notice" style="border-color:rgba(139,92,246,.4);background:rgba(139,92,246,.07)"><span class="chip '+chipFor(verdict)+'">'+verdict+'</span><p style="margin:8px 0 0;color:var(--muted)">'+html+'</p></div>';
+  var ta=document.getElementById('mmText'); if(ta){ ta.value=''; }
+  WT.loaded=null;
+  renderWtFilings();
+  var mb=document.getElementById('wtMirror'); if(mb && WT.accepted){ mb.disabled=false; }
+}
+function wtLoad(kind){
+  var ta=document.getElementById('mmText'); if(!ta) return;
+  if(kind==='nonsource'){ WT.identity='Reporter A'; WT.loaded='nonsource'; ta.value=WT_NONSOURCE; }
+  else if(kind==='source'){ WT.identity='Reporter A'; WT.loaded='source'; ta.value=WT_SOURCE; }
+  else if(kind==='mirror'){ WT.identity='Reporter B'; WT.loaded='source'; ta.value=WT_SOURCE; }
+  var idl=document.getElementById('wtIdentity'); if(idl){ idl.textContent=WT.identity; }
+  ta.focus();
+}
+function renderWalkthrough(){
+  currentMarket='pc2';
+  var M=MARKETS.pc2;
+  document.getElementById('mmBody').innerHTML=
+    '<p class="kicker">Guided walkthrough · Public Check #2</p>'+
+    '<h2 id="mmTitle" style="margin-right:44px">Public Check #2 — guided walkthrough</h2>'+
+    '<p style="margin:0 0 12px"><span class="simline" style="margin:0">Simulation · no funds or signatures · reveal is immediate in this walkthrough</span></p>'+
+    '<p class="sub" style="margin-bottom:14px">Can you prove Trial D\u2019s status at the cutoff? Use the fictional registry snapshot to file evidence. Try a copy of the same source from a second demo identity and see why it earns zero.</p>'+
+    '<div class="checklist"><h3>Frozen rules — read before you file</h3><p>Trial D is the only fact in this walkthrough. A qualifying filing must use the pinned trial-registry snapshot, identify Trial D, and report the status shown in that snapshot. YES means Trial D was PASS at the cutoff. A copy of a record that already earned the award scores zero. Demo award cap: 5 mock USDC for this fact.</p></div>'+
+    '<div class="mstats">'+
+      '<div class="mstat"><label>Simulated YES quote</label><b class="yes">'+esc(M.yes)+'</b></div>'+
+      '<div class="mstat"><label>Award for this fact</label><b>5 mock USDC</b></div>'+
+      '<div class="mstat"><label>Sample filings</label><b id="mmCount">'+WT.filings.length+'</b></div>'+
+      '<div class="mstat"><label>Demo cutoff · '+esc(M.cutoffLabel)+'</label><b class="cd" data-countdown="'+M.cutoffISO+'">—</b></div>'+
+    '</div>'+
+    '<div class="chart" id="mmChart" style="margin-top:18px"></div>'+
+    '<div class="legend"><span><i class="swatch"></i> YES price</span><span>Simulated price history — generated for this demo, not live market data</span></div>'+
+    '<h3 style="margin:24px 0 8px">1 · Load sample evidence</h3>'+
+    '<div class="wt-btns">'+
+      '<button class="mbtn ghost" type="button" id="wtNonSource" style="margin-top:0">Use non-source text</button>'+
+      '<button class="mbtn ghost" type="button" id="wtSource" style="margin-top:0">Use primary-source sample</button>'+
+      '<button class="mbtn ghost" type="button" id="wtMirror" style="margin-top:0"'+(WT.accepted?'':' disabled')+'>Try the mirror as Reporter B</button>'+
+    '</div>'+
+    '<p style="color:var(--muted);font-size:13.5px;margin:10px 0 0">Filing as: <b id="wtIdentity" style="color:var(--text)">'+esc(WT.identity)+'</b> (demo identity — no wallet needed)</p>'+
+    '<h3 style="margin:24px 0 4px">2 · Commit, then reveal</h3>'+
+    '<form class="form" id="mmForm">'+
+      '<label for="mmText">Evidence — Trial D status</label><textarea id="mmText" placeholder="Load a sample above, or type your own text\u2026"></textarea>'+
+      '<button class="mbtn" type="submit" style="margin-top:16px">Commit — seal with SHA-256</button>'+
+    '</form>'+
+    '<div id="mmCommit"></div><div id="mmReveal"></div>'+
+    '<h3 style="margin:24px 0 4px">Filings so far</h3><div id="wtFilings"></div>'+
+    '<button class="mbtn ghost" type="button" id="wtReset" style="margin-top:18px;max-width:220px">Start over</button>';
+  drawChart(document.getElementById('mmChart'), walkSeries(M.seed, M.base, 26, .09), { xLabels:[[0,'Listed'],[.5,'Filings open'],[1,'Cutoff '+M.cutoffLabel.split(' ·')[0]]], aria:'Simulated YES price history for Public Check 2' });
+  tickCountdowns();
+  var modal=document.getElementById('marketModal');
+  modal.hidden=false; document.body.style.overflow='hidden';
+  document.querySelector('.modal-panel').scrollTop=0;
+  renderWtFilings();
+  document.getElementById('mmForm').addEventListener('submit', onWtCommit);
+  document.getElementById('wtNonSource').addEventListener('click', function(){ wtLoad('nonsource'); });
+  document.getElementById('wtSource').addEventListener('click', function(){ wtLoad('source'); });
+  document.getElementById('wtMirror').addEventListener('click', function(){ wtLoad('mirror'); });
+  document.getElementById('wtReset').addEventListener('click', function(){
+    WT.filings=[]; WT.accepted=false; WT.acceptedIdentity=null; WT.identity='Reporter A'; WT.loaded=null;
+    delete pendingCommits.pc2;
+    renderWalkthrough();
+  });
+  document.getElementById('mmText').addEventListener('input', function(){
+    if(WT.loaded){
+      var expect=WT.loaded==='source'?WT_SOURCE:WT_NONSOURCE;
+      if(this.value.trim()!==expect){ WT.loaded=null; }
+    }
+  });
+  renderWtPending();
+}
+
 document.querySelectorAll('[data-open-market]').forEach(function(btn){
   btn.addEventListener('click', function(){ openMarket(btn.getAttribute('data-open-market')); });
 });
@@ -811,6 +1052,34 @@ drawSpark('spark-copperline', MARKETS.copperline.seed, MARKETS.copperline.base);
 drawSpark('spark-lumen', MARKETS.lumen.seed, MARKETS.lumen.base);
 drawSpark('spark-arunika', MARKETS.arunika.seed, MARKETS.arunika.base);
 tickCountdowns();
+renderWallet();
+var heroTryBtn=document.getElementById('heroTry');
+if(heroTryBtn){ heroTryBtn.addEventListener('click', function(){ openMarket('pc2'); }); }
+/* Seeded accepted filings own their fact's pinned source (identity: earlier reporter). */
+Object.keys(MSTATE).forEach(function(k){
+  var st=MSTATE[k]; st.acceptedBy={};
+  st.filings.forEach(function(f){ if(f.verdict==='ACCEPTED' && !st.acceptedBy[f.fact]){ st.acceptedBy[f.fact]='seed-reporter'; } });
+});
+var pc2Count=document.getElementById('count-pc2');
+if(pc2Count){ pc2Count.textContent=WT.filings.length; }
+/* Copy all four signatures (receipt fallback). */
+var SIGS=[
+  '22WUFdpN4rW4oUj2PLDWWBNMwieSuMLbpQvTvobb5hBvpFANYKN6aEt36j7ECaCM7KJpjntoTezHju6s1EfSTja9',
+  '3Uhm5oxf8toLs1YwRhY8ZFfJKkzy4v29mXb924atvKreLGkBZ7viHHSSkB6bybUdb9b6KbN1CBaCMzYS6RmUzxaw',
+  '3c1VCwbP7oTYf7G9vn2BJmHjQph4jGnz2pF9Luc36obeRmzB81deFb4JsRdQEnSeKCb9Lff1yhtbybHCmjMs4Kz6',
+  '5aRy5XQsBock6GyEUMibQMswZ9hrkG9TJ7Rr3atthMajVuY3HadvbYxL3n1B4WmFGb59KdResiFQqHgw2Z9tHgQj'
+];
+var casBtn=document.getElementById('copyAllSigs');
+if(casBtn){ casBtn.addEventListener('click', function(){
+  function done(){ casBtn.textContent='Copied ✓'; setTimeout(function(){ casBtn.textContent='Copy all four signatures'; },1600); }
+  var t=SIGS.join('\n');
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(done); }
+  else {
+    var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta); done();
+  }
+}); }
 </script>
 </body>
 </html>
