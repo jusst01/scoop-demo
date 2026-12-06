@@ -139,6 +139,10 @@
   .legend span{display:inline-flex;align-items:center;gap:7px}
   .swatch{width:22px;height:3px;border-radius:2px;background:var(--grad);display:inline-block;flex:none}
   .swatch.red{background:transparent;height:0;border-top:2px dashed var(--red);border-radius:0}
+  .resband{margin-top:16px;border:1px solid rgba(217,70,239,.35);background:linear-gradient(90deg,rgba(59,130,246,.08),rgba(217,70,239,.10));border-radius:12px;padding:13px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .resband .rb-tag{font-size:11px;font-weight:800;letter-spacing:.14em;color:#f0abfc;white-space:nowrap}
+  .resband .rb-main{font-weight:700;font-size:15px}
+  .resband .rb-sub{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted)}
   /* MODAL */
   .modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px}
   .modal[hidden]{display:none}
@@ -378,6 +382,39 @@
 
       <button class="copy" type="button" id="copyAllSigs2" style="margin-top:14px;min-height:38px;padding:8px 14px">Copy all signatures</button>
       <p style="color:var(--muted);font-size:13px;margin:12px 0 0">Ten transactions across the seven steps — listing anchor, market create, manifest seal, three trades, outcome anchor, resolve, and two claims — all on Solana devnet, all verifiable on Explorer. Receipts checked against finalized Solana devnet RPC.</p>
+    </div>
+
+    <div class="chartcard">
+      <div class="chart-head"><h3>Recorded PC2 devnet fills</h3></div>
+      <p class="chart-note">The four recorded prints of the Public Check #2 market: the initial price set in the create call, and the execution price of each of the three fills — discrete prints, not a continuous price series. The NO resolution was a separate event, shown under the chart.</p>
+      <div class="chart">
+        <svg viewBox="0 0 700 340" role="img" aria-label="Scatter of the recorded Public Check #2 devnet fills: initial price 0.5000 set at market creation, then three execution prices in YES-equivalent terms — 0.5257 for the operator's 10 mUSDC YES buy, 0.5043 for trader2's 10 mUSDC NO buy, and 0.4800 for the operator's 5 mUSDC NO buy. The market's NO resolution is shown separately below the chart, not as a price point.">
+          <line x1="54" y1="30" x2="684" y2="30" stroke="#23233a" stroke-width="1"/><text x="46" y="34" fill="#7c7c96" font-size="12" text-anchor="end" font-family="IBM Plex Mono,monospace">0.60</text>
+          <line x1="54" y1="92" x2="684" y2="92" stroke="#23233a" stroke-width="1"/><text x="46" y="96" fill="#7c7c96" font-size="12" text-anchor="end" font-family="IBM Plex Mono,monospace">0.55</text>
+          <line x1="54" y1="154" x2="684" y2="154" stroke="#23233a" stroke-width="1"/><text x="46" y="158" fill="#7c7c96" font-size="12" text-anchor="end" font-family="IBM Plex Mono,monospace">0.50</text>
+          <line x1="54" y1="216" x2="684" y2="216" stroke="#23233a" stroke-width="1"/><text x="46" y="220" fill="#7c7c96" font-size="12" text-anchor="end" font-family="IBM Plex Mono,monospace">0.45</text>
+          <line x1="54" y1="278" x2="684" y2="278" stroke="#23233a" stroke-width="1"/><text x="46" y="282" fill="#7c7c96" font-size="12" text-anchor="end" font-family="IBM Plex Mono,monospace">0.40</text>
+          <text x="54" y="18" fill="#a3a3bc" font-size="11.5" font-weight="600">Execution price · YES-equivalent</text>
+          <circle cx="100" cy="154" r="6" fill="#3b82f6" stroke="#07070e" stroke-width="2"/>
+          <circle cx="270" cy="122" r="6" fill="#34d399" stroke="#07070e" stroke-width="2"/>
+          <circle cx="440" cy="149" r="6" fill="#fb7185" stroke="#07070e" stroke-width="2"/>
+          <circle cx="615" cy="179" r="6" fill="#fb7185" stroke="#07070e" stroke-width="2"/>
+          <text x="100" y="138" fill="#3b82f6" font-size="13.5" font-weight="700" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.5000</text>
+          <text x="270" y="106" fill="#34d399" font-size="13.5" font-weight="700" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.5257</text>
+          <text x="440" y="133" fill="#fb7185" font-size="13.5" font-weight="700" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.5043</text>
+          <text x="615" y="163" fill="#fb7185" font-size="13.5" font-weight="700" text-anchor="middle" font-family="IBM Plex Mono,monospace">0.4800</text>
+          <text x="100" y="304" fill="#a3a3bc" font-size="12.5" font-weight="600" text-anchor="middle">Initial price · create call</text>
+          <text x="100" y="322" fill="#7c7c96" font-size="11.5" text-anchor="middle" font-family="IBM Plex Mono,monospace">06:18:30 UTC</text>
+          <text x="270" y="304" fill="#a3a3bc" font-size="12.5" font-weight="600" text-anchor="middle">YES buy · operator</text>
+          <text x="270" y="322" fill="#7c7c96" font-size="11.5" text-anchor="middle" font-family="IBM Plex Mono,monospace">10 mUSDC · 06:18:34 UTC</text>
+          <text x="440" y="304" fill="#a3a3bc" font-size="12.5" font-weight="600" text-anchor="middle">NO buy · trader2</text>
+          <text x="440" y="322" fill="#7c7c96" font-size="11.5" text-anchor="middle" font-family="IBM Plex Mono,monospace">10 mUSDC · 06:18:36 UTC</text>
+          <text x="690" y="304" fill="#a3a3bc" font-size="12.5" font-weight="600" text-anchor="end">NO buy · operator</text>
+          <text x="690" y="322" fill="#7c7c96" font-size="11.5" text-anchor="end" font-family="IBM Plex Mono,monospace">5 mUSDC · 06:18:38 UTC</text>
+        </svg>
+      </div>
+      <div class="resband"><span class="rb-tag">RESOLUTION</span><span class="rb-main">Resolved NO</span><span class="rb-sub">06:28:36 UTC · NO claims paid 29.789547 mUSDC in total</span></div>
+      <p style="color:var(--muted);font-size:13.5px;margin:14px 0 0">How these numbers are derived — from the run's own recorded receipts, not a price feed. Creation: the initial price set in the market-create transaction (5,000 bps = 0.5000). Each fill: that swap's execution price, mock USDC paid ÷ outcome tokens received — the operator's YES buy paid 10 mUSDC for 19.022895 YES (0.5257); for NO fills the figure plotted is the YES-equivalent, 1 − the NO execution price (trader2 paid 10 mUSDC for 20.173901 NO → 0.5043; the operator paid 5 mUSDC for 9.615646 NO → 0.4800). Points are spaced by event, not elapsed time: all three trades landed within eight seconds (06:18:34–06:18:38 UTC). Resolution is not a price print: the market resolved NO at 06:28:36 UTC and NO positions were claimed at 1.0 per token — 29.789547 mock USDC in total. All trades are team wallets on Solana devnet with mock funds; sponsor-program execution is real, external-user traction is not claimed.</p>
     </div>
   </section>
 
