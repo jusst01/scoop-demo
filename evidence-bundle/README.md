@@ -33,32 +33,50 @@ The digests were anchored in devnet memo transactions:
 
 ## Run the verifier
 
-From the repo's `build/` directory:
+This repository is **self-contained**: the verifier, the production module
+it imports (`src/scoop/`, plus `src/evidence-ledger.ts`), and the runner
+(`scripts/with-node.sh`) all live here. There are **no npm dependencies** —
+`package-lock.json` pins an empty dependency tree, so there is nothing to
+install.
+
+Requirements: Node.js ≥ 22.18 (`node --version`; a current LTS works), and
+— for part C only — network access to `https://api.devnet.solana.com`.
+Parts A and B are fully offline (see
+[Verify the evidence offline](#verify-the-evidence-offline)).
+
+From the root of a fresh clone:
 
 ```bash
 bash scripts/with-node.sh --experimental-transform-types evidence-bundle/verify-pc2.ts
 ```
 
-Requirements: Node ≥ 22.18 (resolved by `scripts/with-node.sh`), this repo
-(the verifier imports the production code from `../src/scoop`), and — for
-part C only — network access to `https://api.devnet.solana.com`. Parts A
-and B are fully offline. The verifier exits non-zero on any failure.
+(Equivalently: `npm run verify`.)
+
+A passing run ends with:
+
+```
+28 checks: 28 passed, 0 failed
+VERDICT: PASS
+```
+
+and exits 0. The verifier exits non-zero on any failure.
 
 It checks:
 
-- **A. Digests.** Each file's raw bytes hash to the anchored digest, and
-  each file is byte-identical to `canonicalJson` of its parsed value.
-- **B. Decision replay.** Publishing the listing from `pc2-listing.json`
-  and replaying the four filings through the production
+- **A. Digests (6 checks).** Each file's raw bytes hash to the anchored
+  digest, and each file is byte-identical to `canonicalJson` of its parsed
+  value.
+- **B. Decision replay (11 checks).** Publishing the listing from
+  `pc2-listing.json` and replaying the four filings through the production
   `CommitRevealService` reproduces the reveal reasons (`ACCEPTED`,
   `NON_MATERIAL_CORROBORATION`, `ACCEPTED`, `ACCEPTED` — issuer I's signed
   correction supersedes its initial report), outcome **NO**, comparator
   (correction excluded) **YES**, the outcome digest, and the ledger
   digests recorded inside the manifest.
-- **C. Chain receipts.** All ten transactions of the run succeeded
-  (`meta.err == null`) at finalized commitment, and the market account
-  `HtNoFR4kgFRKa8PznaLL3bEGQYGg1mn76bGkujvomf8H` is owned by the PREDICT
-  pm-AMM program `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`.
+- **C. Chain receipts (11 checks).** All ten transactions of the run
+  succeeded (`meta.err == null`) at finalized commitment, and the market
+  account `HtNoFR4kgFRKa8PznaLL3bEGQYGg1mn76bGkujvomf8H` is owned by the
+  PREDICT pm-AMM program `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`.
 
 The ten transactions: listing anchor (above), market create
 `582xskyGhCMPoi6DGn3FrUVhLDqk5zPv3hXEhezugsQzNoVkrGPh51pHnf9ddpwa8tvo4szBwtiQt9JY7wT8TwhX`,
@@ -68,6 +86,23 @@ and `48dCezDxU52G3PAZVHqdiX5NM79tpRzqQqZWUXgLkuC6WoodJSd6vhUdRW3QGGFmo9nvmQ96zA4
 outcome anchor (above), resolve `2E3jsQXfNVsp94b7NPqdzSjFDiuz3y38KMgERE6hCACLmnjDV6RfRQZK977qpWFP6wqDEsP5aRF9ufwzMfmAAMdR`,
 claims `4Ut7EXmJUHJGrZKscPh5P8CqLS43sLzUJTVeaY2fMjnpF4wrmovsW4hKpiJpM7LMoApL4iRQ7LEmUncDSktYs3Dg`
 and `24Sq5LuxBgymSYkQyzYnHXyRmmmyMsP8CVkV45izsCYZi4yViLhBbEMpJ6oczD6oYoDtsMAUWsvKrRkzH2FX3TF3`.
+
+## Verify the evidence offline
+
+17 of the 28 checks — all of part A (digests) and part B (decision replay)
+— run **entirely offline** against the files in this repo. They are the
+checks that prove the published preimages hash to the anchored digests and
+that the production code, fed the published listing and filings,
+deterministically produces the sealed manifest and the NO outcome. No
+network, no RPC, no keys.
+
+Only part C (11 checks) talks to the network: it reads the ten run
+transactions and the market account from the public devnet RPC
+(`https://api.devnet.solana.com`) at finalized commitment. On a machine
+with no network access, expect the 17 A/B checks to pass and the 11 C
+checks to fail with connection errors — that split is the expected
+signature of an offline run, and the C checks pass as soon as the same
+command is re-run with network access.
 
 ## Honesty limits — read before citing this bundle
 
