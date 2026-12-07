@@ -163,6 +163,11 @@ interface RpcResponse {
   result?: { meta?: { err: unknown } | null; value?: { owner?: string } | null } | null;
   error?: { message?: string };
 }
+function errText(error: unknown): string {
+  if (!(error instanceof Error)) return String(error);
+  const cause = (error as { cause?: unknown }).cause;
+  return cause instanceof Error ? `${error.message} (${cause.message})` : error.message;
+}
 async function rpcCall(method: string, params: unknown[]): Promise<RpcResponse> {
   let lastError: unknown = null;
   for (let attempt = 0; attempt < 3; attempt += 1) {
@@ -172,7 +177,7 @@ async function rpcCall(method: string, params: unknown[]): Promise<RpcResponse> 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
       });
-      if (response.status === 429 || response.status >= 500) throw new Error(`HTTP ${response.status}`);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return (await response.json()) as RpcResponse;
     } catch (error) {
       lastError = error;
@@ -201,17 +206,34 @@ for (const [label, signature] of TRANSACTIONS) {
       { encoding: "json", commitment: "finalized", maxSupportedTransactionVersion: 0 },
     ]);
     const ok = Boolean(response.result) && response.result?.meta != null && response.result.meta.err === null;
-    check(`C tx ${label}`, ok, signature.slice(0, 12) + "…");
+    let detail = signature.slice(0, 12) + "…";
+    if (!ok) {
+      if (!response.result) {
+        detail += response.error?.message
+          ? ` — RPC error: ${response.error.message}`
+          : " — no result returned (transaction not found, or the RPC refused the request)";
+      } else if (response.result.meta == null) {
+        detail += " — transaction meta missing from the RPC result";
+      } else {
+        detail += ` — meta.err = ${JSON.stringify(response.result.meta.err)}`;
+      }
+    }
+    check(`C tx ${label}`, ok, detail);
   } catch (error) {
-    check(`C tx ${label}`, false, error instanceof Error ? error.message : String(error));
+    check(`C tx ${label}`, false, errText(error));
   }
   await new Promise((done) => setTimeout(done, 150));
 }
 try {
   const response = await rpcCall("getAccountInfo", [MARKET, { encoding: "base64", commitment: "finalized" }]);
-  check("C market account is owned by the PREDICT pm-AMM program", response.result?.value?.owner === PMAMM_PROGRAM, MARKET);
+  const ownerOk = response.result?.value?.owner === PMAMM_PROGRAM;
+  check(
+    "C market account is owned by the PREDICT pm-AMM program",
+    ownerOk,
+    ownerOk ? MARKET : `${MARKET} — owner reported by RPC: ${response.result?.value?.owner ?? "(account not found)"}`,
+  );
 } catch (error) {
-  check("C market account owner", false, error instanceof Error ? error.message : String(error));
+  check("C market account owner", false, errText(error));
 }
 
 // -------------------------------------------------------------- verdict ----
